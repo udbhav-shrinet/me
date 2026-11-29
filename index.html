@@ -239,6 +239,26 @@
             51%, 100% { opacity: 0; }
         }
         
+        @keyframes keyBounce {
+            0%, 100% {
+                transform: translateY(0);
+                box-shadow: 0 4px 0 0 rgba(192, 132, 252, 0.4), 0 6px 12px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                transform: translateY(6px);
+                box-shadow: 0 1px 0 0 rgba(192, 132, 252, 0.6), 0 2px 4px rgba(0, 0, 0, 0.2);
+            }
+        }
+        .key-bounce {
+            animation: keyBounce 1.8s ease-in-out infinite;
+        }
+        body.light .key-bounce {
+            box-shadow: 0 3px 0 0 #d4d4d8;
+        }
+        body.light .key-bounce:hover {
+            box-shadow: 0 1px 0 0 #7c3aed;
+        }
+        
         .card {
             background: linear-gradient(145deg, #0a0a0a 0%, #050505 100%);
             border: 1px solid #1a1a1a;
@@ -664,13 +684,13 @@
             
             <!-- Desktop Nav -->
             <div class="hidden md:flex items-center gap-3 lg:gap-5 xl:gap-7 flex-shrink-0 overflow-x-auto py-1">
-                <a href="#dossier" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// dossier</a>
-                <a href="#systems" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// systems</a>
-                <a href="#dispatches" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// dispatches</a>
-                <a href="#honors" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// honors</a>
-                <a href="#transmit" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// transmit</a>
-                <a href="#soundtrack" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// soundtrack</a>
-                <a href="#exposures" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// exposures</a>
+                <a href="#dossier" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">dossier</a>
+                <a href="#systems" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">systems</a>
+                <a href="#dispatches" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">dispatches</a>
+                <a href="#honors" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">honors</a>
+                <a href="#transmit" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">transmit</a>
+                <a href="#soundtrack" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">soundtrack</a>
+                <a href="#exposures" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">exposures</a>
             </div>
             
             <!-- Social Links & Theme Toggle -->
@@ -719,9 +739,8 @@
         
         <!-- Hero Name & Title -->
         <div class="relative z-10 px-6 text-center reveal stagger-1">
-            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-textPrimary mb-4">
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-textPrimary mb-4 text-center">
                 Udbhav Shrinet
-                <span class="cursor" aria-hidden="true"></span>
             </h1>
         </div>
         
@@ -751,8 +770,8 @@
         <!-- CTA Buttons -->
         <div class="relative z-10 mt-10 px-6 reveal stagger-4">
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#systems" class="btn-primary px-8 py-3 rounded-lg font-mono text-sm tracking-wide transition-all">// EXPLORE SYSTEMS</a>
-                <a href="#exposures" class="btn-ghost px-8 py-3 rounded-lg font-mono text-sm tracking-wide transition-all">// CURATED EXPOSURES</a>
+                <a href="#systems" class="btn-primary px-8 py-3 rounded-lg font-mono text-sm tracking-wide transition-all">EXPLORE SYSTEMS</a>
+                <a href="#exposures" class="btn-ghost px-8 py-3 rounded-lg font-mono text-sm tracking-wide transition-all">CURATED EXPOSURES</a>
                 <a href="docs/Udbhav_Shrinet_Resume.pdf" target="_blank" class="btn-ghost px-8 py-3 rounded-lg font-mono text-sm tracking-wide text-accent border-accent/40 hover:border-accent transition-all inline-flex items-center gap-2">
                     <span>DOSSIER (RESUME.pdf)</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -761,11 +780,12 @@
         </div>
         
         <!-- Scroll indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 reveal stagger-5 animate-float scroll-indicator">
-            <div class="flex flex-col items-center gap-2">
-                <span class="font-mono text-xs tracking-widest">scroll</span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
-            </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 reveal stagger-5">
+            <a href="#dossier" class="group flex flex-col items-center cursor-pointer select-none" aria-label="Scroll to Dossier">
+                <div class="key-bounce flex items-center justify-center w-8 h-8 rounded-lg border border-voidBorder bg-voidCard/80 backdrop-blur text-textSecondary group-hover:text-accent group-hover:border-accent transition-all">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-y-0.5 transition-transform"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+                </div>
+            </a>
         </div>
     </section>
     
@@ -779,7 +799,7 @@
             <!-- Section Header -->
             <div class="text-center reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-3">┌─[ dossier.identity ]─┐</p>
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// DOSSIER <span class="ascii-spinner">⠋</span></h2>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">DOSSIER <span class="ascii-spinner">⠋</span></h2>
             </div>
             
             <!-- Top: Bio (Left) & Timeline (Right) -->
@@ -820,7 +840,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8 pb-4 border-b border-voidBorder">
                         <div>
                             <p class="font-mono text-xs text-textMuted tracking-wider mb-1">┌─[ technical.arsenal ]──────────────────────────────┐</p>
-                            <h3 class="font-display text-2xl font-normal text-textPrimary">// TECHNICAL ARSENAL</h3>
+                            <h3 class="font-display text-2xl font-normal text-textPrimary">TECHNICAL ARSENAL</h3>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="tech-stack">
@@ -836,7 +856,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-voidBorder">
                         <div>
                             <p class="font-mono text-xs text-textMuted tracking-wider mb-1">┌─[ upstream.telemetry ]────────────────────────────┐</p>
-                            <h3 class="font-display text-2xl font-normal text-textPrimary">// OPEN SOURCE & UPSTREAM IMPACT</h3>
+                            <h3 class="font-display text-2xl font-normal text-textPrimary">OPEN SOURCE & UPSTREAM IMPACT</h3>
                         </div>
                         <div class="font-mono text-xs text-accent flex items-center gap-2">
                             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -920,7 +940,7 @@
                     <span id="ascii-watching" class="font-bold tracking-widest text-textPrimary" title="Watching · JIN2">( ⊙ . ⊙ )</span>
                     <span class="text-textDim">─[ live_telemetry ]─┐</span>
                 </div>
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// SYSTEMS & ARTIFACTS <span class="ascii-spinner">⠋</span></h2>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">SYSTEMS & ARTIFACTS <span class="ascii-spinner">⠋</span></h2>
             </div>
             
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="systems-grid">
@@ -942,7 +962,7 @@
             <div class="text-center mb-16 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ dispatches.analysis ]─┐
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">> fetch medium.com/@udiii</p>
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// DISPATCHES & ANALYSIS <span class="ascii-spinner">⠋</span></h2>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">DISPATCHES & ANALYSIS <span class="ascii-spinner">⠋</span></h2>
             </div>
             
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="dispatches-grid">
@@ -969,7 +989,7 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ honors.credentials ]─┐</p>
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// HONORS & CERTIFICATIONS <span class="ascii-spinner">⠋</span></h2>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">HONORS & CERTIFICATIONS <span class="ascii-spinner">⠋</span></h2>
             </div>
             
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="honors-grid">
@@ -987,7 +1007,7 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ transmit.terminal ]─┐</p>
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// TRANSMIT <span class="ascii-spinner">⠋</span></h2>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">TRANSMIT <span class="ascii-spinner">⠋</span></h2>
             </div>
             
             <div class="grid lg:grid-cols-2 gap-12">
@@ -1101,7 +1121,7 @@
                             </div>
                             <button type="submit" class="btn-primary w-full py-3 rounded-lg font-mono text-sm tracking-wide flex items-center justify-center gap-2">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-                                <span>// TRANSMIT VIA GMAIL</span>
+                                <span>TRANSMIT VIA GMAIL</span>
                             </button>
                         </form>
                     </div>
@@ -1118,7 +1138,7 @@
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight mb-3">// SOUNDTRACK <span class="ascii-spinner">⠋</span></h2>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight mb-3">SOUNDTRACK <span class="ascii-spinner">⠋</span></h2>
                 <div id="ascii-music-eq" class="ascii-music-bar text-center my-3"></div>
             </div>
             
@@ -1137,7 +1157,7 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-12 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ exposures.darkroom ]─┐</p>
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// EXPOSURES (65 PLATES) <span class="ascii-spinner">⠋</span></h2>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">EXPOSURES (65 PLATES) <span class="ascii-spinner">⠋</span></h2>
                 <p class="text-textSecondary mt-4 max-w-2xl mx-auto">All frames from the archive — landscapes, streets, night scenes, and quiet details. No categories, just the roll.</p>
             </div>
             
@@ -1149,7 +1169,7 @@
             <!-- Show More Button -->
             <div class="text-center mt-12" id="show-more-container">
                 <button id="show-more-photos" class="btn-ghost px-8 py-3 rounded-lg font-mono text-sm tracking-wide inline-flex items-center gap-3">
-                    <span>// SHOW MORE EXPOSURES</span>
+                    <span>SHOW MORE EXPOSURES</span>
                     <span id="photos-counter" class="text-xs text-accent">(4 / 65)</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
@@ -1235,7 +1255,7 @@
                 desc: "Multi-product media ingestion engine tracking YouTube video metrics, sitemap publication velocity, and Reddit discussions with zero-loss pipelines.",
                 tech: "Python, GCP (Cloud Run, BigQuery), TypeScript",
                 url: "https://github.com/udbhav-shrinet/Datara",
-                live: "https://udbhav-shrinet.github.io/Datara/",
+                live: "https://datara-rho.vercel.app/",
                 badge: "Intelligence"
             },
             {
