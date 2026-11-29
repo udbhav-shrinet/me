@@ -555,7 +555,7 @@
         }
         .bg-ascii-layer video,
         .bg-ascii-layer img {
-            width: 100%;
+            max-width: 100%;
             height: auto;
             object-fit: contain;
             display: block;
@@ -702,7 +702,7 @@
         
         <!-- Background ASCII Art: JIN2 BLACK-HOLE (Authentic) -->
         <div class="bg-ascii-layer absolute inset-0 overflow-hidden flex items-center justify-center opacity-35 sm:opacity-40" aria-hidden="true">
-            <img src="img/ascii/black_hole.webp" alt="JIN2 Black Hole ASCII Art" class="w-[248px] sm:w-[330px] md:w-[400px] max-w-full h-auto object-contain" loading="eager">
+            <img src="img/ascii/black_hole.webp" alt="JIN2 Black Hole ASCII Art" class="w-[248px] sm:w-[330px] md:w-[400px] max-w-full h-auto object-contain" style="width: min(400px, 85vw);" loading="eager">
         </div>
         
         <!-- Hero Name & Title -->
