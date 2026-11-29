@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Udbhav Shrinet — Data Scientist, Quant Researcher, Builder. Pipelines, models, and visual systems.">
+    <meta name="description" content="Udbhav Shrinet — Data Scientist. Pipelines, models, and visual systems.">
     <meta name="theme-color" content="#000000">
-    <title>Udbhav Shrinet</title>
+    <title>Udbhav Shrinet — Data Scientist</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,6 +130,7 @@
         body.light .bg-void { background-color: #f4f4f5 !important; }
         body.light .card { background: #ffffff !important; border-color: #e5e5e5 !important; }
         body.light .card:hover { border-color: #d4d4d8 !important; }
+        body.light nav { background: rgba(255, 255, 255, 0.9) !important; border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important; }
         body.light .nav-link { color: #52525b; }
         body.light .nav-link:hover, body.light .nav-link.active { color: #7c3aed; }
         body.light .nav-link:hover::after, body.light .nav-link.active::after { background: #7c3aed; }
@@ -282,6 +283,7 @@
             color: #d4d4dc;
             font-weight: 500;
             transition: color 0.2s ease;
+            white-space: nowrap;
         }
         .nav-link::after {
             content: '';
@@ -477,14 +479,19 @@
         
         .theme-toggle {
             background: transparent;
-            border: 1px solid #1a1a1a;
+            border: 1px solid #262626;
             color: #a1a1aa;
-            padding: 0.5rem 1rem;
+            padding: 0.35rem 0.65rem;
             border-radius: 0.5rem;
             cursor: pointer;
             transition: all 0.2s ease;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            line-height: 1;
+            white-space: nowrap;
         }
         .theme-toggle:hover {
             border-color: #c084fc;
@@ -584,45 +591,45 @@
 </head>
 <body class="scanlines">
     <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(0,0,0,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid #1a1a1a;">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-colors" style="background: rgba(0,0,0,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
             <!-- Logo -->
-            <a href="#" class="flex items-center gap-3 nav-link" aria-label="Home">
-                <span class="font-display text-xl tracking-wider">udbhav</span>
-                <span class="text-dim hidden sm:inline">.sh</span>
+            <a href="#" class="flex items-center gap-2 nav-link flex-shrink-0 mr-4 lg:mr-8" aria-label="Home">
+                <span class="font-display text-xl tracking-wider text-textPrimary">udbhav</span>
+                <span class="text-accent font-mono text-sm">.sh</span>
             </a>
             
             <!-- Desktop Nav -->
-            <div class="hidden md:flex items-center gap-8">
-                <a href="#dossier" class="nav-link text-sm tracking-wide font-mono">// dossier</a>
-                <a href="#systems" class="nav-link text-sm tracking-wide font-mono">// systems</a>
-                <a href="#dispatches" class="nav-link text-sm tracking-wide font-mono">// dispatches</a>
-                <a href="#honors" class="nav-link text-sm tracking-wide font-mono">// honors</a>
-                <a href="#transmit" class="nav-link text-sm tracking-wide font-mono">// transmit</a>
-                <a href="#soundtrack" class="nav-link text-sm tracking-wide font-mono">// soundtrack</a>
-                <a href="#exposures" class="nav-link text-sm tracking-wide font-mono">// exposures</a>
+            <div class="hidden md:flex items-center gap-3 lg:gap-5 xl:gap-7 flex-shrink-0 overflow-x-auto py-1">
+                <a href="#dossier" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// dossier</a>
+                <a href="#systems" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// systems</a>
+                <a href="#dispatches" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// dispatches</a>
+                <a href="#honors" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// honors</a>
+                <a href="#transmit" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// transmit</a>
+                <a href="#soundtrack" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// soundtrack</a>
+                <a href="#exposures" class="nav-link text-xs xl:text-sm tracking-wide font-mono whitespace-nowrap">// exposures</a>
             </div>
             
             <!-- Social Links & Theme Toggle -->
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
                 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode">
                     <span id="theme-icon">☀️</span>
                     <span id="theme-text">Light</span>
                 </button>
-                <a href="https://github.com/udbhav-shrinet" target="_blank" rel="noopener" class="nav-link p-2 hover:bg-voidCard rounded-lg" aria-label="GitHub">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                <a href="https://github.com/udbhav-shrinet" target="_blank" rel="noopener" class="nav-link p-1.5 hover:bg-voidCard rounded-lg inline-flex items-center justify-center text-textMuted hover:text-accent transition-colors" aria-label="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 </a>
-                <a href="https://linkedin.com/in/udbhav-shrinet" target="_blank" rel="noopener" class="nav-link p-2 hover:bg-voidCard rounded-lg" aria-label="LinkedIn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <a href="https://linkedin.com/in/udbhav-shrinet" target="_blank" rel="noopener" class="nav-link p-1.5 hover:bg-voidCard rounded-lg inline-flex items-center justify-center text-textMuted hover:text-accent transition-colors" aria-label="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                 </a>
-                <a href="https://medium.com/@udiii" target="_blank" rel="noopener" class="nav-link p-2 hover:bg-voidCard rounded-lg" aria-label="Medium">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <a href="https://medium.com/@udiii" target="_blank" rel="noopener" class="nav-link p-1.5 hover:bg-voidCard rounded-lg inline-flex items-center justify-center text-textMuted hover:text-accent transition-colors" aria-label="Medium">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                 </a>
-                <a href="https://open.spotify.com/user/31xlrshv3eingjlzezabngu26xtq" target="_blank" rel="noopener" class="nav-link p-2 hover:bg-voidCard rounded-lg" aria-label="Spotify">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.24.35-.66.48-1.021.24-1.32-.96-2.82-1.44-4.5-1.44-1.68 0-3.18.48-4.5 1.44-.36.24-.78.12-1.021-.24-.48-.72-.48-1.56 0-2.16 2.4-2.28 4.8-3.6 7.32-3.6 2.4 0 4.8 1.32 7.32 3.6.48.6.48 1.44 0 2.16zm-1.2-3.12c-.24-.24-.48-.36-.72-.36s-.48.12-.72.36c-2.4 2.28-5.28 3.72-8.46 3.72-3.18 0-6.06-1.44-8.46-3.72-.24-.24-.48-.36-.72-.36s-.48.12-.72.36c-.96 1.2-1.56 2.64-1.56 4.2 0 2.28 1.8 4.2 4.02 4.2 1.26 0 2.4-.48 3.24-1.32.12.12.24.12.36.12.12 0 .24-.12.24-.24V12c0-1.08.96-1.92 2.16-1.92 1.32 0 2.4.84 2.76 1.92.12-.12.12-.24.24-.24s.24.12.36.12c1.56.48 3.12 1.56 4.08 3.12zm-1.08-9.6c-.6-.36-1.32-.48-2.16-.48-.84 0-1.56.12-2.16.48-.72.36-1.08 1.08-1.08 1.92s.36 1.56 1.08 1.92c.72.48 1.68.72 2.64.72 1.08 0 2.04-.36 2.76-1.08.84-.84 1.08-1.92 1.08-3.24 0-1.32-.36-2.52-1.08-3.24zm-.24 5.28c-1.2 1.2-2.88 1.8-4.8 1.8-2.04 0-3.84-.6-5.16-1.8-.96-.96-1.44-2.16-1.44-3.6 0-1.56.6-2.76 1.56-3.72.84-.96 1.92-1.44 3.24-1.44 1.32 0 2.52.48 3.36 1.32.84.84 1.32 1.92 1.32 3.12 0 1.44-.6 2.76-1.44 3.72z"/></svg>
+                <a href="https://open.spotify.com/user/31xlrshv3eingjlzezabngu26xtq" target="_blank" rel="noopener" class="nav-link p-1.5 hover:bg-voidCard rounded-lg inline-flex items-center justify-center text-textMuted hover:text-accent transition-colors" aria-label="Spotify">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.48.66.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
                 </a>
-                <a href="mailto:udbhav.singh.shrinet@gmail.com" class="nav-link p-2 hover:bg-voidCard rounded-lg" aria-label="Email">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                <a href="mailto:udbhav.singh.shrinet@gmail.com" class="nav-link p-1.5 hover:bg-voidCard rounded-lg inline-flex items-center justify-center text-textMuted hover:text-accent transition-colors" aria-label="Email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
                 </a>
             </div>
         </div>
@@ -656,7 +663,7 @@
         <div class="relative z-10 px-6 text-center reveal stagger-2">
             <p class="font-mono text-sm text-textMuted tracking-wider uppercase mb-2">> whoami</p>
             <h2 class="font-display text-3xl md:text-5xl lg:text-6xl font-normal tracking-tight text-textPrimary">
-                Data Scientist <span class="text-accent">/</span> Quant Researcher <span class="text-accent">/</span> Builder
+                Data Scientist
             </h2>
         </div>
         
@@ -670,7 +677,7 @@
                 </div>
                 <div class="flex items-center gap-4 text-textMuted">
                     <span id="live-ist-clock">--:--:-- IST</span>
-                    <span id="live-year-progress" class="text-accent">YEAR PROGRESS: --%</span>
+                    <span id="live-year-progress" class="text-accent">DAY -- @ PLUC.TV · JOINED NOV 16, 2026</span>
                 </div>
             </div>
         </div>
@@ -712,13 +719,15 @@
                     <div class="card p-8">
                         <div class="flex items-center justify-between mb-4">
                             <h3 class="font-display text-xl font-normal text-textPrimary">Hello, I'm Udbhav.</h3>
-                            <span class="font-mono text-xs text-accent">~/.whoami</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-xs text-accent">~/.whoami</span>
+                                <span id="ascii-butterfly" class="font-mono text-xs text-accent" title="Butterfly · JIN2">ƸӜƷ</span>
+                            </div>
                         </div>
                         <div class="prose prose-invert max-w-none text-textSecondary leading-relaxed space-y-4 text-sm md:text-base">
-                            <p>Data Scientist at <strong class="text-textPrimary">Pluc.tv</strong> (since Nov 16, 2026), building creator intelligence pipelines, audience growth models, and automated content ingestion systems.</p>
-                            <p>Former Data Analyst at <strong class="text-textPrimary">ABP Network</strong> (Aug 17, 2025 – Aug 7, 2026), building sitemap extractors for competitor tracking, automating Comscore workflows, and merging Google Trends with Search Console data to drive organic search strategy.</p>
-                            <p>Background in Computer Science & Engineering with economics coursework at <strong class="text-textPrimary">Christ University</strong> (CGPA 7.55/10), covering econometrics, time series analysis, regression modeling, and game theory.</p>
-                            <p>Earlier: Research intern at <strong class="text-textPrimary">Max Life Insurance</strong> (claims analysis and risk reporting) and data analyst intern at <strong class="text-textPrimary">ABP Network</strong> (Looker Studio dashboards and GCP Cloud Run/BigQuery pipelines).</p>
+                            <p>I’m Udbhav Shrinet, a <strong class="text-textPrimary">Data Scientist</strong> at <strong class="text-textPrimary">Pluc.TV</strong> focused on full-site monitoring, multi-platform analytics, and AI-driven automation. I specialize in <strong class="text-textPrimary">Python, SQL, BigQuery, GA4, Google Search Console (GSC)</strong>, and <strong class="text-textPrimary">Looker Studio</strong> to track end-to-end website performance, SEO, and cross-platform metrics across channels like YouTube.</p>
+                            <p>Beyond monitoring and reporting, I implement sentiment analysis and build automated ML models and data pipelines tailored to Pluc.TV’s brand and partner collaborations. My work focuses on connecting search trends and traffic spikes with audience feedback to surface emerging content ideas early, while building clean datasets and automated reporting systems that empower content and growth teams to make data-driven decisions.</p>
+                            <p>Previously at <strong class="text-textPrimary">ABP Network</strong>, I architected centralized newsroom intelligence dashboards, AI-powered competitive intelligence engines, and predictive page view forecasting models. I’m deeply interested in AI, fintech, media analytics, and building scalable tech products.</p>
                         </div>
                     </div>
                 </div>
@@ -831,8 +840,13 @@
     <section id="systems" class="py-24 md:py-32 px-6 relative">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16 reveal">
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ systems.artifacts ]─┐
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">> query --all systems</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ systems.artifacts ]─┐</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> query --all systems</p>
+                <div class="inline-flex items-center gap-2 font-mono text-xs text-accent mb-3">
+                    <span class="text-textDim">┌─[ watcher.daemon ]─</span>
+                    <span id="ascii-watching" class="font-bold tracking-widest text-textPrimary" title="Watching · JIN2">( ⊙ . ⊙ )</span>
+                    <span class="text-textDim">─[ live_telemetry ]─┐</span>
+                </div>
                 <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// SYSTEMS & ARTIFACTS <span class="ascii-spinner">⠋</span></h2>
             </div>
             
@@ -877,8 +891,13 @@
     <section id="honors" class="py-24 md:py-32 px-6 relative">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16 reveal">
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ honors.credentials ]─┐
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">> ls -la ./honors/</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ honors.credentials ]─┐</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> ls -la ./honors/</p>
+                <div class="inline-flex items-center gap-2 font-mono text-xs text-emerald-400 mb-3">
+                    <span class="text-textDim">┌─[ four_leaf_clover ]─</span>
+                    <span id="ascii-clover" class="tracking-wider" title="Good Luck · JIN2">🍀 [ GOOD LUCK // 77 LANGUAGES ]</span>
+                    <span class="text-textDim">─┐</span>
+                </div>
                 <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// HONORS & CERTIFICATIONS <span class="ascii-spinner">⠋</span></h2>
             </div>
             
@@ -957,13 +976,16 @@
                 <!-- Contact Form -->
                 <div class="reveal stagger-2">
                     <div class="card p-6">
-                        <div class="font-mono text-xs text-textMuted mb-4 flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
-                            <span class="ml-2">transmit.sh</span>
+                        <div class="font-mono text-xs text-textMuted mb-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                                <span class="ml-2">transmit.sh</span>
+                            </div>
+                            <span id="ascii-goldfish" class="font-mono text-xs text-accent" title="Goldfish · JIN2">><(((('>` ~ ~</span>
                         </div>
-                        <form id="contact-form" class="space-y-4" action="https://formspree.io/f/xaybqgwn" method="POST">
+                        <form id="contact-form" class="space-y-4">
                             <div>
                                 <label for="name" class="block font-mono text-xs text-textMuted mb-2">$ name</label>
                                 <input type="text" id="name" name="name" required class="w-full bg-void border border-voidBorder rounded-lg px-4 py-3 text-textPrimary placeholder-textDim focus:border-accent focus:outline-none transition-colors font-mono text-sm" placeholder="Your Name">
@@ -977,7 +999,7 @@
                                 <select id="subject" name="subject" class="w-full bg-void border border-voidBorder rounded-lg px-4 py-3 text-textPrimary focus:border-accent focus:outline-none transition-colors font-mono text-sm">
                                     <option value="Collaboration">Collaboration</option>
                                     <option value="Research">Research Discussion</option>
-                                    <option value="Quant">Quantitative Strategy</option>
+                                    <option value="Data & Analytics">Data & Analytics</option>
                                     <option value="Other">Other</option>
                                 </select>
                             </div>
@@ -985,7 +1007,10 @@
                                 <label for="message" class="block font-mono text-xs text-textMuted mb-2">$ message</label>
                                 <textarea id="message" name="message" rows="5" required class="w-full bg-void border border-voidBorder rounded-lg px-4 py-3 text-textPrimary placeholder-textDim focus:border-accent focus:outline-none transition-colors font-mono text-sm resize-none" placeholder="Type your message here..."></textarea>
                             </div>
-                            <button type="submit" class="btn-primary w-full py-3 rounded-lg font-mono text-sm tracking-wide">Transmit</button>
+                            <button type="submit" class="btn-primary w-full py-3 rounded-lg font-mono text-sm tracking-wide flex items-center justify-center gap-2">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+                                <span>// TRANSMIT VIA GMAIL</span>
+                            </button>
                         </form>
                     </div>
                 </div>
@@ -997,11 +1022,15 @@
     <section id="soundtrack" class="py-24 md:py-32 px-6 relative">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16 reveal">
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ soundtrack.stream ]─┐
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">> spotify.play --curated</p>
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// SOUNDTRACK <span class="ascii-spinner">⠋</span></h2>
-            <div id="ascii-music-eq" class="ascii-music-bar text-center my-4"></div>
-                <p class="text-textSecondary mt-4 max-w-2xl mx-auto">Playlists that fuel the builds, the writes, and the long nights.</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ soundtrack.stream ]─┐</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> spotify.play --curated</p>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight mb-2">// SOUNDTRACK <span class="ascii-spinner">⠋</span></h2>
+                <div id="ascii-music-eq" class="ascii-music-bar text-center my-3"></div>
+                <div class="my-3 flex flex-col items-center">
+                    <p class="font-mono text-[11px] text-textMuted tracking-widest uppercase mb-1">┌─[ night_tide.stream // swell & moonlight ]─┐</p>
+                    <div id="ascii-night-tide" class="ascii-anim text-center text-xs opacity-85" aria-label="ASCII Night Tide"></div>
+                </div>
+                <p class="text-textSecondary mt-2 max-w-2xl mx-auto">Playlists that fuel the builds, the writes, and the long nights.</p>
             </div>
             
             <div class="grid md:grid-cols-3 gap-6" id="spotify-grid">
@@ -1014,15 +1043,29 @@
     <section id="exposures" class="py-24 md:py-32 px-6 relative">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 reveal">
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ exposures.darkroom ]─┐
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">> darkroom.render --gallery</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ exposures.darkroom ]─┐</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> darkroom.render --gallery</p>
+                <div class="inline-flex items-center gap-2 font-mono text-xs text-accent mb-3">
+                    <span class="text-textDim">┌─[ wilson.snowman ]─</span>
+                    <span id="ascii-snowman" class="text-accent" title="Don't Melt · JIN2">❄️ (*.*) · [ DON'T MELT // FROZEN FRAMES ]</span>
+                    <span class="text-textDim">─┐</span>
+                </div>
                 <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// EXPOSURES (65 PLATES) <span class="ascii-spinner">⠋</span></h2>
                 <p class="text-textSecondary mt-4 max-w-2xl mx-auto">All frames from the archive — landscapes, streets, night scenes, and quiet details. No categories, just the roll.</p>
             </div>
             
             <!-- Photo Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="photo-grid" role="list">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="photo-grid" role="list">
                 <!-- Photos rendered by JS -->
+            </div>
+            
+            <!-- Show More Button -->
+            <div class="text-center mt-12" id="show-more-container">
+                <button id="show-more-photos" class="btn-ghost px-8 py-3 rounded-lg font-mono text-sm tracking-wide inline-flex items-center gap-3">
+                    <span>// SHOW MORE EXPOSURES</span>
+                    <span id="photos-counter" class="text-xs text-accent">(4 / 65)</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
             </div>
         </div>
     </section>
@@ -1033,7 +1076,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="text-center md:text-left">
                     <p class="font-display text-xl tracking-wider">udbhav<span class="text-accent">.sh</span></p>
-                    <p class="text-textMuted text-sm mt-1">Data Scientist • Quant Researcher • Builder</p>
+                    <p class="text-textMuted text-sm mt-1">Data Scientist</p>
                 </div>
                 
                 <div class="flex items-center gap-6">
@@ -1050,7 +1093,7 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
                     </a>
                     <a href="https://open.spotify.com/user/31xlrshv3eingjlzezabngu26xtq" target="_blank" rel="noopener" class="text-textMuted hover:text-accent transition-colors" aria-label="Spotify">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.24.35-.66.48-1.021.24-1.32-.96-2.82-1.44-4.5-1.44-1.68 0-3.18.48-4.5 1.44-.36.24-.78.12-1.021-.24-.48-.72-.48-1.56 0-2.16 2.4-2.28 4.8-3.6 7.32-3.6 2.4 0 4.8 1.32 7.32 3.6.48.6.48 1.44 0 2.16zm-1.2-3.12c-.24-.24-.48-.36-.72-.36-.48-.72-.48-1.56 0-2.16 2.4-2.28 4.8-3.6 7.32-3.6 2.4 0 4.8 1.32 7.32 3.6.48.6.48 1.44 0 2.16zm-1.08-9.6c-.6-.36-1.32-.48-2.16-.48-.84 0-1.56.12-2.16.48-.72.36-1.08 1.08-1.08 1.92s.36 1.56 1.08 1.92c.72.48 1.68.72 2.64.72 1.08 0 2.04-.36 2.76-1.08.84-.84 1.08-1.92 1.08-3.24 0-1.32-.36-2.52-1.08-3.24zm-.24 5.28c-1.2 1.2-2.88 1.8-4.8 1.8-2.04 0-3.84-.6-5.16-1.8-.96-.96-1.44-2.16-1.44-3.6 0-1.56.6-2.76 1.56-3.72.84-.96 1.92-1.44 3.24-1.44 1.32 0 2.52.48 3.36 1.32.84.84 1.32 1.92 1.32 3.12 0 1.44-.6 2.76 1.56 3.72.84-.96 1.92-1.44 3.24-1.44 1.32 0 2.52.48 3.36 1.32.84.84 1.32 1.92 1.32 3.12 0 1.44-.6 2.76 1.56 3.72.84-.96 1.92-1.44 3.24-1.44 1.32 0 2.52.48 3.36 1.32.84.84 1.32 1.92 1.32 3.12 0 1.44-.6 2.76 1.56 3.72"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.48.66.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
                     </a>
                 </div>
                 
@@ -1105,11 +1148,11 @@
                 badge: "Intelligence"
             },
             {
-                name: "Pac-Fly",
-                desc: "Flight price monitoring service scraping real-time airfares, computing historical route variance, and dispatching threshold alerts.",
-                tech: "Python, Selenium, FastAPI, PostgreSQL",
-                url: "https://github.com/udbhav-shrinet/Pac-Fly",
-                badge: "Agent"
+                name: "Nex",
+                desc: "Institutional financial intelligence terminal & ML sandbox: cross-market asset coverage, consolidated fundamental metrics, quantitative scikit-learn models with walk-forward validation, and causal news event graphs.",
+                tech: "Python, TypeScript, Scikit-Learn, FastAPI, Next.js",
+                url: "https://github.com/udbhav-shrinet/Nex",
+                badge: "Terminal / ML"
             },
             {
                 name: "trends",
@@ -1176,7 +1219,7 @@
         const HONORS = [
             {
                 title: "Junior Diploma in Piano",
-                issuer: "Trinity College London",
+                issuer: "Kala Niketan",
                 year: "2018",
                 desc: "Classical piano performance and music theory certification."
             },
@@ -1207,28 +1250,38 @@
         ];
         
         const TIMELINE = [
-            { date: "Nov 2026 – Present", org: "Pluc.tv", role: "Data Scientist", location: "New Delhi, India", items: [
-                "Architecting creator intelligence pipelines and predictive engagement models",
-                "Audience growth analytics and content recommendation clustering"
+            { date: "Nov 2026 – Present", org: "Pluc.TV", role: "Data Scientist", location: "Delhi, India · On-site", items: [
+                "Full-site monitoring, audience analytics, and organic search performance across GA4, GSC, SQL, Python, BigQuery, and Looker Studio",
+                "Connecting search trends and traffic spikes with audience feedback to surface emerging content ideas early",
+                "Implementing sentiment analysis, automated ML models, and clean data pipelines tailored to brand collaborations"
             ]},
-            { date: "Aug 2025 – Aug 2026", org: "ABP Network", role: "Data Analyst", location: "Noida, India", items: [
-                "Competitor Intelligence Tool — automated sitemap extractors tracking article velocity",
-                "Comscore Automation — streamlined demographic cleaning for real-time reporting",
-                "Demographic & Viewer Analysis — age, gender, regional cohort shift modeling",
-                "SEO Optimization — blended Google Trends and Search Console pipelines"
+            { date: "Aug 2025 – Aug 2026", org: "ABP Network", role: "Data Analyst", location: "Noida, Uttar Pradesh, India · On-site", items: [
+                "Centralized Newsroom Intelligence Dashboard: Unified analytics platform with role-based access control consolidating YouTube competitor tracking, real-time live video tracking, GA4, sitemaps, and CMS output",
+                "AI-Powered Competitive Intelligence Engine: Automated daily insight reports via email unifying GA4, Search Console, Google Trends, Google News, Reddit, and competitor sitemaps",
+                "Competitor News Intelligence Tool: Scrapes competitor sitemaps and clusters articles via LLM-based topic modeling with cross-media pivot dashboards",
+                "Predictive Page View Forecasting: Random Forest Regressor on GA4 traffic and engagement features forecasting page views at 11% MAPE",
+                "YouTube Competitive Analytics Pipeline: Automated competitor YouTube extraction, engagement processing, and GCP dashboarding",
+                "Hourly GSC ELT Pipeline: Automated ELT extracting hourly Google Search Console data into BigQuery for real-time SEO monitoring"
             ]},
             { date: "May 2024 – Jul 2024", org: "ABP Network", role: "Data Analyst Intern", location: "Noida, India", items: [
-                "Automated data validation and cleaning with Excel VBA macros",
-                "Built Looker Studio dashboards for live editorial performance tracking",
-                "Serverless GCP workflows (Cloud Run, BigQuery, Pub/Sub, Scheduler)"
+                "Data cleaning automation: Developed robust Excel macros ensuring high-quality datasets and reducing error rates",
+                "Data visualization specialist: Designed comprehensive dashboards and reports in Looker Studio reflecting current market trends",
+                "API integration engineer: Proficient in Python and JavaScript for seamless data retrieval with robust error-handling",
+                "Cloud automation architect: Serverless GCP Cloud Run functions, BigQuery data processing, Cloud Scheduler, and Pub/Sub workflows"
             ]},
-            { date: "May 2022 – Jul 2022", org: "Max Life Insurance", role: "Research Intern", location: "Gurugram, India", items: [
-                "Institutional claims analysis for loss trend identification",
-                "Risk mitigation insights and automated actuarial reporting"
+            { date: "Jul 2023 – Aug 2023", org: "Safalta.com", role: "Graphic Designer Intern", location: "Noida, India · On-site", items: [
+                "Created visually compelling posters and digital assets for websites and social media using Adobe Photoshop and Illustrator",
+                "Mastered typography and color theory principles optimizing aesthetic appeal and readability across digital platforms",
+                "Utilized AI tools (Adobe Sensei, DeepArt) to innovate image editing techniques and creative production efficiency"
             ]},
-            { date: "Aug 2022 – Jun 2025", org: "Christ University", role: "B.E. Computer Science & Engineering", location: "Bengaluru, India", items: [
+            { date: "Jun 2023 – Jul 2023", org: "Max Life Insurance", role: "Data Analyst Intern", location: "Gurugram, India · On-site", items: [
+                "Conducted in-depth analysis of insurance claims data to identify trends, patterns, and risk assessment benchmarks",
+                "Utilized advanced analytics for insights, developed reports, collaborated on trend analysis, and optimized reporting processes"
+            ]},
+            { date: "Aug 2022 – Jun 2025", org: "Christ University", role: "B.Sc. in Economics (Honours)", location: "Bengaluru, India", items: [
                 "CGPA: 7.55 / 10",
-                "Coursework: Econometrics, Time Series, Game Theory, Financial Accounting, Data Visualization"
+                "Coursework: Econometrics, Statistics, Time Series Analysis, Regression Modeling, Hypothesis Testing, Game Theory",
+                "Research: 'From Ledgers to Blocks: Blockchain Impact on Indian Banking Sector'"
             ]}
         ];
 
@@ -1404,29 +1457,180 @@
             }
         }
         
-        // ============ REAL-TIME ASCII ENGINE ============
-        const WAVE_CHARS = " ·:-=+*#%@";
-        let waveT = 0;
-        function updateAsciiWave() {
+        // ============ REAL-TIME ASCII ENGINE (JIN2-ASCII SUITE) ============
+        const ASCII_RAMP = " ·:-=+*#%@";
+        let heroT = 0;
+        let heroAsciiMode = 'blackhole'; // 'blackhole' | 'nighttide'
+
+        function getBlackHoleFrame(t, w, h) {
+            const charAspect = 0.55;
+            const boxAspect = (w * charAspect) / h;
+            const r0 = 0.40;
+            const rows = [];
+            for (let y = 0; y < h; y++) {
+                let row = "";
+                const ny = (y / (h - 1) - 0.5) * 1.5;
+                for (let x = 0; x < w; x++) {
+                    const nx = ((x / (w - 1) - 0.5) * 1.5 * boxAspect);
+                    const tilt = 0.22;
+                    const u = nx * Math.cos(tilt) + ny * Math.sin(tilt);
+                    const v = -nx * Math.sin(tilt) + ny * Math.cos(tilt);
+                    const inc = 0.38;
+                    const r_disk = Math.hypot(u, v / inc);
+                    const phi_disk = Math.atan2(v / inc, u);
+                    const r = Math.hypot(nx, ny);
+                    
+                    let disk_val = 0;
+                    if (r_disk > r0 * 0.95 && r_disk < r0 * 3.8) {
+                        const streak = 0.5 + 0.5 * Math.sin(phi_disk * 2.0 - (r0 / r_disk) * 5.0 - t * 2.2);
+                        const decay = Math.exp(-Math.pow((r_disk - r0 * 1.8) / (r0 * 1.1), 2));
+                        const beaming = 1.0 - 0.35 * (u / r_disk);
+                        disk_val = streak * decay * beaming * 1.3;
+                    }
+                    const ring = Math.exp(-Math.pow((r - r0 * 1.05) / 0.08, 2)) * 1.1;
+                    const halo = Math.exp(-Math.pow((r - r0 * 1.25) / 0.15, 2)) * Math.max(0, -v) * 0.9;
+                    let val = Math.max(disk_val, Math.max(ring, halo));
+                    if (r < r0 * 0.88) {
+                        if (!(v > 0 && r_disk > r0 * 0.95)) val = 0;
+                    }
+                    const idx = Math.min(ASCII_RAMP.length - 1, Math.max(0, Math.floor(val * (ASCII_RAMP.length - 1))));
+                    row += ASCII_RAMP[idx];
+                }
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        function getNightTideRows(t, w, h) {
+            const rows = [];
+            for (let y = 0; y < h; y++) {
+                let row = "";
+                const depth = (y + 1) / h;
+                for (let x = 0; x < w; x++) {
+                    const nx = x / w;
+                    const w1 = Math.sin(nx * 12.0 - t * 2.0 + depth * 3.5);
+                    const w2 = Math.cos(nx * 7.0 + t * 1.2 - depth * 1.8);
+                    const swell = (w1 * 0.6 + w2 * 0.4);
+                    const beam = Math.exp(-Math.pow((nx - 0.5) / 0.16, 2));
+                    const glint = beam * (0.6 + 0.4 * Math.sin(t * 3.0 + x * 0.8));
+                    const val = Math.min(1.0, Math.max(0.0, (swell * 0.45 + 0.45) * depth + glint * 0.65));
+                    const idx = Math.min(ASCII_RAMP.length - 1, Math.max(0, Math.floor(val * (ASCII_RAMP.length - 1))));
+                    row += ASCII_RAMP[idx];
+                }
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        function updateAsciiHero() {
             const el = document.getElementById('ascii-animation');
             if (!el) return;
             const w = Math.min(window.innerWidth > 768 ? 62 : 38, 64);
             const h = 7;
-            const rows = [];
-            for (let y = 0; y < h; y++) {
-                let row = "";
-                for (let x = 0; x < w; x++) {
-                    const v = Math.sin(x * 0.16 + waveT) * Math.cos(y * 0.42 + waveT * 0.65);
-                    const idx = Math.floor(((v + 1) / 2) * (WAVE_CHARS.length - 1));
-                    row += WAVE_CHARS[Math.max(0, Math.min(WAVE_CHARS.length - 1, idx))];
-                }
-                rows.push(row);
-            }
+            const rows = heroAsciiMode === 'blackhole' 
+                ? getBlackHoleFrame(heroT, w, h) 
+                : getNightTideRows(heroT, w, h);
+            const title = heroAsciiMode === 'blackhole' 
+                ? "SINGULARITY.SYS // EVENT HORIZON [BLACK HOLE]" 
+                : "NIGHT_TIDE.SYS // OCEAN SWELL & MOONLIGHT";
             const bar = "═".repeat(w);
-            el.textContent = `╔${bar}╗\n║ ${( "SYSTEM.TELEMETRY // LIVE ASCII STREAM" ).padEnd(w, " ")}║\n` + 
+            el.textContent = `╔${bar}╗\n║ ${title.padEnd(w, " ")}║\n` + 
                              rows.map(r => `║${r}║`).join('\n') + 
                              `\n╚${bar}╝`;
-            waveT += 0.08;
+            heroT += 0.08;
+        }
+
+        // Night tide wave in soundtrack section
+        let tideT = 0;
+        function updateAsciiNightTide() {
+            const el = document.getElementById('ascii-night-tide');
+            if (!el) return;
+            const w = Math.min(window.innerWidth > 768 ? 58 : 36, 60);
+            const h = 4;
+            const rows = getNightTideRows(tideT, w, h);
+            const bar = "─".repeat(w);
+            el.textContent = `┌${bar}┐\n` + rows.map(r => `│${r}│`).join('\n') + `\n└${bar}┘`;
+            tideT += 0.07;
+        }
+
+        // Watching Eyes (Systems section)
+        const WATCHING_STATES = [
+            "( ⊙ . ⊙ )",
+            "( ⊙ . ⊙ )",
+            "( ⊙ .   )",
+            "( ⊙ . ⊙ )",
+            "(   . ⊙ )",
+            "( ⊙ . ⊙ )",
+            "( ─ . ─ )"
+        ];
+        let watchingIdx = 0;
+        function updateAsciiWatching() {
+            const el = document.getElementById('ascii-watching');
+            if (!el) return;
+            el.textContent = WATCHING_STATES[watchingIdx];
+            watchingIdx = (watchingIdx + 1) % WATCHING_STATES.length;
+        }
+
+        // Butterfly fluttering (Dossier section)
+        const BUTTERFLY_FRAMES = [
+            "ƸӜƷ",
+            "Ƹ·Ʒ",
+            "ƸӜƷ",
+            "Ƹ░Ʒ"
+        ];
+        let butterflyIdx = 0;
+        function updateAsciiButterfly() {
+            const el = document.getElementById('ascii-butterfly');
+            if (!el) return;
+            el.textContent = BUTTERFLY_FRAMES[butterflyIdx];
+            butterflyIdx = (butterflyIdx + 1) % BUTTERFLY_FRAMES.length;
+        }
+
+        // Goldfish swimming (Transmit section)
+        const GOLDFISH_FRAMES = [
+            "><(((('>   ~  ~",
+            " ><(((('>  ~  ~",
+            "  ><(((('> ~  ~",
+            "   ><((('> ~  ~",
+            "  ><(((('> ~  ~",
+            " ><(((('>  ~  ~"
+        ];
+        let goldfishIdx = 0;
+        function updateAsciiGoldfish() {
+            const el = document.getElementById('ascii-goldfish');
+            if (!el) return;
+            el.textContent = GOLDFISH_FRAMES[goldfishIdx];
+            goldfishIdx = (goldfishIdx + 1) % GOLDFISH_FRAMES.length;
+        }
+
+        // Four-leaf clover (Honors section)
+        const CLOVER_FRAMES = [
+            "🍀 [ GOOD LUCK // 77 LANGUAGES ]",
+            "☘️ [ GOOD LUCK // 77 LANGUAGES ]",
+            "🍀 [ GOOD LUCK // 77 LANGUAGES ]",
+            "✨ [ GOOD LUCK // 77 LANGUAGES ]"
+        ];
+        let cloverIdx = 0;
+        function updateAsciiClover() {
+            const el = document.getElementById('ascii-clover');
+            if (!el) return;
+            el.textContent = CLOVER_FRAMES[cloverIdx];
+            cloverIdx = (cloverIdx + 1) % CLOVER_FRAMES.length;
+        }
+
+        // Snowman with falling snow (Exposures section)
+        const SNOWMAN_FRAMES = [
+            "❄️ (*.*) · [ DON'T MELT // FROZEN FRAMES ]",
+            "·  (*.*) · [ DON'T MELT // FROZEN FRAMES ]",
+            "*  (*.*) ❄️ [ DON'T MELT // FROZEN FRAMES ]",
+            "❄️ (·.·) · [ DON'T MELT // FROZEN FRAMES ]"
+        ];
+        let snowmanIdx = 0;
+        function updateAsciiSnowman() {
+            const el = document.getElementById('ascii-snowman');
+            if (!el) return;
+            el.textContent = SNOWMAN_FRAMES[snowmanIdx];
+            snowmanIdx = (snowmanIdx + 1) % SNOWMAN_FRAMES.length;
         }
 
         // ASCII Spinners
@@ -1453,7 +1657,7 @@
             eqT += 0.25;
         }
         
-        // ============ LIVE CLOCK ============
+        // ============ LIVE CLOCK & TENURE ============
         function updateTelemetryClock() {
             const now = new Date();
             const options = { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
@@ -1461,12 +1665,11 @@
             const clockEl = document.getElementById('live-ist-clock');
             if (clockEl) clockEl.textContent = timeStr;
 
-            const startOfYear = new Date(now.getFullYear(), 0, 1);
-            const endOfYear = new Date(now.getFullYear() + 1, 0, 1);
-            const progress = ((now - startOfYear) / (endOfYear - startOfYear)) * 100;
-            const dayOfYear = Math.floor((now - startOfYear) / (1000 * 60 * 60 * 24)) + 1;
+            // Joined Pluc.tv on Nov 16, 2026
+            const joinDate = new Date('2026-11-16T00:00:00+05:30');
+            const diffDays = Math.max(1, Math.floor((now - joinDate) / (1000 * 60 * 60 * 24)) + 1);
             const progEl = document.getElementById('live-year-progress');
-            if (progEl) progEl.textContent = `DAY ${dayOfYear}/365 · ${progress.toFixed(1)}% OF ${now.getFullYear()}`;
+            if (progEl) progEl.textContent = `DAY ${diffDays} @ PLUC.TV · JOINED NOV 16, 2026`;
         }
         
         // ============ TECH STACK ============
@@ -1604,7 +1807,7 @@
             container.innerHTML = SPOTIFY_PLAYLISTS.map((p, i) => `
                 <div class="card p-6 reveal stagger-${Math.min(i + 1, 8)} spotify-embed">
                     <div class="flex items-center gap-3 mb-4">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-accent"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.24.35-.66.48-1.021.24-1.32-.96-2.82-1.44-4.5-1.44-1.68 0-3.18.48-4.5 1.44-.36.24-.78.12-1.021-.24-.48-.72-.48-1.56 0-2.16 2.4-2.28 4.8-3.6 7.32-3.6 2.4 0 4.8 1.32 7.32 3.6.48.6.48 1.44 0 2.16zm-1.2-3.12c-.24-.24-.48-.36-.72-.36-.48-.72-.48-1.56 0-2.16 2.4-2.28 4.8-3.6 7.32-3.6 2.4 0 4.8 1.32 7.32 3.6.48.6.48 1.44 0 2.16zm-1.08-9.6c-.6-.36-1.32-.48-2.16-.48-.84 0-1.56.12-2.16.48-.72.36-1.08 1.08-1.08 1.92s.36 1.56 1.08 1.92c.72.48 1.68.72 2.64.72 1.08 0 2.04-.36 2.76-1.08.84-.84 1.08-1.92 1.08-3.24 0-1.32-.36-2.52-1.08-3.24zm-.24 5.28c-1.2 1.2-2.88 1.8-4.8 1.8-2.04 0-3.84-.6-5.16-1.8-.96-.96-1.44-2.16-1.44-3.6 0-1.56.6-2.76 1.56-3.72.84-.96 1.92-1.44 3.24-1.44 1.32 0 2.52.48 3.36 1.32.84.84 1.32 1.92 1.32 3.12 0 1.44-.6 2.76 1.56 3.72.84-.96 1.92-1.44 3.24-1.44 1.32 0 2.52.48 3.36 1.32.84.84 1.32 1.92 1.32 3.12 0 1.44-.6 2.76 1.56 3.72"/></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-accent"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.48.66.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
                         <div>
                             <p class="font-mono text-xs text-accent">Playlist</p>
                             <p class="font-display text-sm text-textPrimary">${p.title}</p>
@@ -1634,7 +1837,20 @@
         }
         
         // ============ PHOTOS ============
+        let ORDERED_PHOTOS = [];
+        let visibleCount = 4;
+
+        function updateOrderedPhotos() {
+            if (!PHOTOS || PHOTOS.length === 0) return;
+            // Requirement 8: keep pic 4, pic 10, pic 18, and last pic
+            const initialIndices = [3, 9, 17, PHOTOS.length - 1];
+            const curatedPhotos = initialIndices.map(idx => PHOTOS[idx]).filter(Boolean);
+            const remainingPhotos = PHOTOS.filter((_, idx) => !initialIndices.includes(idx));
+            ORDERED_PHOTOS = [...curatedPhotos, ...remainingPhotos];
+        }
+
         async function loadPhotos() {
+            updateOrderedPhotos();
             renderPhotos();
             try {
                 const response = await fetch('img/pics/all_photos.json');
@@ -1642,7 +1858,7 @@
                     const data = await response.json();
                     if (data && data.length > 0) {
                         PHOTOS = data;
-                        filteredPhotos = PHOTOS;
+                        updateOrderedPhotos();
                         renderPhotos();
                     }
                 }
@@ -1652,19 +1868,19 @@
         }
         
         function renderPhotos() {
-            const start = 0;
-            const end = currentPage * PHOTOS_PER_PAGE;
-            const photosToShow = filteredPhotos.slice(start, end);
-            
-            if (currentPage === 1) {
-                grid.innerHTML = '';
+            if (ORDERED_PHOTOS.length === 0) {
+                updateOrderedPhotos();
             }
+            const grid = document.getElementById('photo-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
             
+            const photosToShow = ORDERED_PHOTOS.slice(0, visibleCount);
             photosToShow.forEach((photo, index) => {
                 const item = document.createElement('div');
-                item.className = 'photo-item reveal';
-                item.style.animationDelay = `${(index % 8) * 0.05}s`;
-                item.dataset.index = PHOTOS.indexOf(photo);
+                item.className = 'photo-item reveal visible';
+                item.style.animationDelay = `${(index % 4) * 0.05}s`;
+                item.dataset.index = index;
                 item.setAttribute('role', 'listitem');
                 item.setAttribute('tabindex', '0');
                 
@@ -1677,22 +1893,30 @@
                     </div>
                 `;
                 
-                item.addEventListener('click', () => openLightbox(PHOTOS.indexOf(photo)));
+                item.addEventListener('click', () => openLightbox(index));
                 item.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        openLightbox(PHOTOS.indexOf(photo));
+                        openLightbox(index);
                     }
                 });
                 
                 grid.appendChild(item);
             });
-            
-            requestAnimationFrame(() => {
-                document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
-                    if (isInViewport(el)) el.classList.add('visible');
-                });
-            });
+
+            // Update counter and button visibility
+            const counter = document.getElementById('photos-counter');
+            if (counter) {
+                counter.textContent = `(${Math.min(visibleCount, ORDERED_PHOTOS.length)} / ${ORDERED_PHOTOS.length})`;
+            }
+            const showMoreBtn = document.getElementById('show-more-photos');
+            if (showMoreBtn) {
+                if (visibleCount >= ORDERED_PHOTOS.length) {
+                    showMoreBtn.style.display = 'none';
+                } else {
+                    showMoreBtn.style.display = 'inline-flex';
+                }
+            }
         }
         
         function openLightbox(index) {
@@ -1709,16 +1933,19 @@
         }
         
         function updateLightbox() {
-            const photo = PHOTOS[lightboxIndex];
+            if (ORDERED_PHOTOS.length === 0) updateOrderedPhotos();
+            const photo = ORDERED_PHOTOS[lightboxIndex];
+            if (!photo) return;
             const src = photo.file;
             const label = photo.id || photo.rawName || photo.file.split('/').pop();
             lightboxImg.src = src;
             lightboxImg.alt = label;
-            lightboxTitle.textContent = `${label} (${lightboxIndex + 1}/${PHOTOS.length})`;
+            lightboxTitle.textContent = `${label} (${lightboxIndex + 1}/${ORDERED_PHOTOS.length})`;
         }
         
         function navigateLightbox(dir) {
-            lightboxIndex = (lightboxIndex + dir + PHOTOS.length) % PHOTOS.length;
+            if (ORDERED_PHOTOS.length === 0) updateOrderedPhotos();
+            lightboxIndex = (lightboxIndex + dir + ORDERED_PHOTOS.length) % ORDERED_PHOTOS.length;
             updateLightbox();
         }
         
@@ -1733,6 +1960,66 @@
                 if (e.key === 'ArrowLeft') navigateLightbox(-1);
                 if (e.key === 'ArrowRight') navigateLightbox(1);
             });
+        }
+
+        // ============ SHOW MORE EXPOSURES ============
+        function setupExposuresShowMore() {
+            const btn = document.getElementById('show-more-photos');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                visibleCount = Math.min(ORDERED_PHOTOS.length, visibleCount + 4);
+                renderPhotos();
+            });
+        }
+
+        // ============ TRANSMIT VIA GMAIL ============
+        function setupTransmitForm() {
+            const form = document.getElementById('contact-form');
+            if (!form) return;
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name')?.value || '';
+                const email = document.getElementById('email')?.value || '';
+                const subject = document.getElementById('subject')?.value || 'Message';
+                const message = document.getElementById('message')?.value || '';
+                
+                const mailSubject = encodeURIComponent(`[${subject}] Transmission from ${name}`);
+                const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}\n\n---\nTransmitted via udbhav.sh`);
+                
+                const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=udbhav.singh.shrinet@gmail.com&su=${mailSubject}&body=${mailBody}`;
+                const mailtoUrl = `mailto:udbhav.singh.shrinet@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+                
+                const win = window.open(gmailUrl, '_blank');
+                if (!win || win.closed || typeof win.closed === 'undefined') {
+                    window.location.href = mailtoUrl;
+                }
+            });
+        }
+
+        // ============ ACTIVE TAB SCROLLSPY ============
+        function setupNavScrollspy() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+            
+            function onScroll() {
+                const scrollY = window.pageYOffset;
+                sections.forEach(section => {
+                    const sectionHeight = section.offsetHeight;
+                    const sectionTop = section.offsetTop - 120;
+                    const sectionId = section.getAttribute('id');
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            } else {
+                                link.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
         }
         
         // ============ SCROLL REVEAL ============
@@ -1786,17 +2073,49 @@
             renderHonors();
             await loadPhotos();
             setupLightbox();
+            setupExposuresShowMore();
+            setupTransmitForm();
+            setupNavScrollspy();
             setupScrollReveal();
             setupFooterDate();
             setupSmoothScroll();
             
-            // Start ASCII animation
-            updateAsciiWave();
-            setInterval(updateAsciiWave, 80);
+            // Hero ASCII Stream & interactive toggle
+            const asciiHero = document.getElementById('ascii-animation');
+            if (asciiHero) {
+                asciiHero.style.cursor = 'pointer';
+                asciiHero.title = 'Click to switch between Black Hole & Night Tide ASCII streams';
+                asciiHero.addEventListener('click', () => {
+                    heroAsciiMode = heroAsciiMode === 'blackhole' ? 'nighttide' : 'blackhole';
+                    updateAsciiHero();
+                });
+            }
+            updateAsciiHero();
+            setInterval(updateAsciiHero, 80);
+
+            // Ancillary minimal ASCII animations
+            updateAsciiNightTide();
+            setInterval(updateAsciiNightTide, 80);
+
+            updateAsciiWatching();
+            setInterval(updateAsciiWatching, 1200);
+
+            updateAsciiButterfly();
+            setInterval(updateAsciiButterfly, 400);
+
+            updateAsciiGoldfish();
+            setInterval(updateAsciiGoldfish, 500);
+
+            updateAsciiClover();
+            setInterval(updateAsciiClover, 800);
+
+            updateAsciiSnowman();
+            setInterval(updateAsciiSnowman, 700);
+
             setInterval(updateSpinners, 90);
             setInterval(updateAsciiEq, 100);
             
-            // Start clock
+            // Start clock & tenure
             updateTelemetryClock();
             setInterval(updateTelemetryClock, 1000);
         });
