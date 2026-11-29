@@ -123,20 +123,29 @@
         }
         body.light .text-textPrimary { color: #111111 !important; }
         body.light .text-textSecondary { color: #52525b !important; }
-        body.light .text-textMuted { color: #71717a !important; }
-        body.light .text-textDim { color: #a1a1aa !important; }
+        body.light .text-textMuted { color: #52525b !important; }
+        body.light .text-textDim { color: #71717a !important; }
+        body.light .text-accent { color: #7c3aed !important; }
+        body.light .border-accent { border-color: #7c3aed !important; }
+        body.light .border-accent\/40 { border-color: rgba(124, 58, 237, 0.35) !important; }
+        body.light .cursor { background-color: #7c3aed !important; }
+        body.light .ascii-spinner { color: #7c3aed !important; }
+        body.light .ascii-music-bar { color: #7c3aed !important; }
+        body.light .bg-voidCard\/60 { background-color: rgba(255, 255, 255, 0.95) !important; }
+        body.light .bg-voidCard\/50 { background-color: #ffffff !important; }
+        body.light .bg-voidCard\/80 { background-color: #ffffff !important; }
         body.light .border-voidBorder { border-color: #e5e5e5 !important; }
         body.light .bg-voidCard { background-color: #ffffff !important; }
         body.light .bg-void { background-color: #f4f4f5 !important; }
-        body.light .card { background: #ffffff !important; border-color: #e5e5e5 !important; }
-        body.light .card:hover { border-color: #d4d4d8 !important; }
+        body.light .card { background: #ffffff !important; border-color: #e5e5e5 !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04); }
+        body.light .card:hover { border-color: #7c3aed !important; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08); }
         body.light nav { background: rgba(255, 255, 255, 0.9) !important; border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important; }
         body.light .nav-link { color: #52525b; }
         body.light .nav-link:hover, body.light .nav-link.active { color: #7c3aed; }
         body.light .nav-link:hover::after, body.light .nav-link.active::after { background: #7c3aed; }
         body.light .btn-primary { border-color: #7c3aed; color: #7c3aed; }
         body.light .btn-primary:hover { background: #7c3aed; color: #fff; }
-        body.light .btn-ghost { border-color: #e5e5e5; color: #52525b; }
+        body.light .btn-ghost { border-color: #d4d4d8; color: #27272a; }
         body.light .btn-ghost:hover { border-color: #7c3aed; color: #7c3aed; }
         body.light .tag { border-color: #e5e5e5; color: #52525b; }
         body.light .tag:hover { border-color: #7c3aed; color: #7c3aed; }
@@ -541,6 +550,8 @@
             mix-blend-mode: screen;
             opacity: 0.46;
             transition: opacity 0.3s ease;
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 96%);
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 96%);
         }
         .bg-ascii-layer video,
         .bg-ascii-layer img {
@@ -552,8 +563,12 @@
         }
         body.light .bg-ascii-layer {
             mix-blend-mode: multiply;
-            filter: invert(1) hue-rotate(180deg);
-            opacity: 0.32;
+            filter: invert(1) contrast(1.2) brightness(0.92);
+            opacity: 0.22;
+        }
+        body.light .bg-ascii-layer video,
+        body.light .bg-ascii-layer img {
+            filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.12));
         }
         /* Ambient Background ASCII Watermarks (JIN2) */
         .bg-ascii-art {
@@ -687,12 +702,7 @@
         
         <!-- Background ASCII Art: JIN2 BLACK-HOLE (Authentic) -->
         <div class="bg-ascii-layer absolute inset-0 overflow-hidden flex items-center justify-center opacity-35 sm:opacity-40" aria-hidden="true">
-            <img src="img/ascii/black_hole.webp" alt="JIN2 Black Hole ASCII Art" class="w-[420px] sm:w-[560px] md:w-[680px] max-w-full h-auto object-contain" loading="eager">
-        </div>
-        
-        <!-- ASCII Animation Frame -->
-        <div class="relative z-10 px-6 text-center mb-8">
-            <div id="ascii-animation" class="ascii-anim" aria-label="ASCII Animation"></div>
+            <img src="img/ascii/black_hole.webp" alt="JIN2 Black Hole ASCII Art" class="w-[248px] sm:w-[330px] md:w-[400px] max-w-full h-auto object-contain" loading="eager">
         </div>
         
         <!-- Hero Name & Title -->
@@ -887,7 +897,7 @@
     <!-- Systems Section -->
     <section id="systems" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 WATCHING (Authentic) -->
-        <div class="bg-ascii-layer absolute right-0 sm:right-4 lg:right-12 top-10 sm:top-14 w-[280px] sm:w-[380px] md:w-[460px] overflow-hidden opacity-40 sm:opacity-45" aria-hidden="true">
+        <div class="bg-ascii-layer absolute left-0 sm:left-4 lg:left-12 top-10 sm:top-14 w-[280px] sm:w-[380px] md:w-[460px] overflow-hidden opacity-40 sm:opacity-45" aria-hidden="true">
             <img src="img/ascii/watching.webp" alt="JIN2 Watching ASCII Art" class="w-full h-auto object-contain" loading="eager">
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
@@ -948,12 +958,6 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ honors.credentials ]─┐</p>
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> ls -la ./honors/</p>
-                <div class="inline-flex items-center gap-2 font-mono text-xs text-emerald-400 mb-3">
-                    <span class="text-textDim">┌─[ four_leaf_clover ]─</span>
-                    <span id="ascii-clover" class="tracking-wider" title="Good Luck · JIN2">🍀 [ GOOD LUCK // 77 LANGUAGES ]</span>
-                    <span class="text-textDim">─┐</span>
-                </div>
                 <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// HONORS & CERTIFICATIONS <span class="ascii-spinner">⠋</span></h2>
             </div>
             
@@ -966,13 +970,12 @@
     <!-- Transmit Section -->
     <section id="transmit" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 GOLDFISH (Authentic) -->
-        <div class="bg-ascii-layer absolute right-0 sm:right-4 lg:right-12 top-10 sm:top-14 w-[280px] sm:w-[380px] md:w-[480px] overflow-hidden opacity-40 sm:opacity-45" aria-hidden="true">
+        <div class="bg-ascii-layer absolute left-0 sm:left-4 lg:left-12 top-10 sm:top-14 w-[280px] sm:w-[380px] md:w-[480px] overflow-hidden opacity-40 sm:opacity-45" aria-hidden="true">
             <img src="img/ascii/goldfish.webp" alt="JIN2 Goldfish ASCII Art" class="w-full h-auto object-contain" loading="eager">
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ transmit.terminal ]─┐
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">> init --handshake</p>
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ transmit.terminal ]─┐</p>
                 <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// TRANSMIT <span class="ascii-spinner">⠋</span></h2>
             </div>
             
@@ -1081,20 +1084,13 @@
     <!-- Soundtrack Section -->
     <section id="soundtrack" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 NIGHT-TIDE (Authentic) -->
-        <div class="bg-ascii-layer absolute inset-x-0 top-8 sm:top-12 w-full max-w-4xl mx-auto overflow-hidden flex justify-center opacity-35 sm:opacity-40" aria-hidden="true">
-            <img src="img/ascii/night_tide.webp" alt="JIN2 Night Tide ASCII Art" class="w-full max-h-[360px] object-cover rounded-xl" loading="eager">
+        <div class="bg-ascii-layer absolute inset-x-0 top-4 sm:top-8 w-full max-w-6xl mx-auto overflow-hidden flex justify-center opacity-40 sm:opacity-45" aria-hidden="true">
+            <img src="img/ascii/night_tide.webp" alt="JIN2 Night Tide ASCII Art" class="w-full max-h-[520px] md:max-h-[600px] object-cover rounded-2xl" loading="eager">
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ soundtrack.stream ]─┐</p>
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> spotify.play --curated</p>
-                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight mb-2">// SOUNDTRACK <span class="ascii-spinner">⠋</span></h2>
+                <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight mb-3">// SOUNDTRACK <span class="ascii-spinner">⠋</span></h2>
                 <div id="ascii-music-eq" class="ascii-music-bar text-center my-3"></div>
-                <div class="my-3 flex flex-col items-center">
-                    <p class="font-mono text-[11px] text-textMuted tracking-widest uppercase mb-1">┌─[ night_tide.stream // swell & moonlight ]─┐</p>
-                    <div id="ascii-night-tide" class="ascii-anim text-center text-xs opacity-85" aria-label="ASCII Night Tide"></div>
-                </div>
-                <p class="text-textSecondary mt-2 max-w-2xl mx-auto">Playlists that fuel the builds, the writes, and the long nights.</p>
             </div>
             
             <div class="grid md:grid-cols-3 gap-6" id="spotify-grid">
@@ -1112,12 +1108,6 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-12 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ exposures.darkroom ]─┐</p>
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> darkroom.render --gallery</p>
-                <div class="inline-flex items-center gap-2 font-mono text-xs text-accent mb-3">
-                    <span class="text-textDim">┌─[ wilson.snowman ]─</span>
-                    <span id="ascii-snowman" class="text-accent" title="Don't Melt · JIN2">❄️ (*.*) · [ DON'T MELT // FROZEN FRAMES ]</span>
-                    <span class="text-textDim">─┐</span>
-                </div>
                 <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">// EXPOSURES (65 PLATES) <span class="ascii-spinner">⠋</span></h2>
                 <p class="text-textSecondary mt-4 max-w-2xl mx-auto">All frames from the archive — landscapes, streets, night scenes, and quiet details. No categories, just the roll.</p>
             </div>
@@ -1174,7 +1164,6 @@
             <div class="divider my-8"></div>
             
             <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-                <p class="font-mono text-xs text-textDim">Built with vanilla HTML/CSS/JS — no frameworks, no tracking, no bloat.</p>
                 <p class="font-mono text-xs text-textDim">© <span id="year"></span> Udbhav Shrinet. MIT License.</p>
             </div>
         </div>
@@ -2148,23 +2137,7 @@
             setupFooterDate();
             setupSmoothScroll();
             
-            // Hero ASCII Stream & interactive toggle
-            const asciiHero = document.getElementById('ascii-animation');
-            if (asciiHero) {
-                asciiHero.style.cursor = 'pointer';
-                asciiHero.title = 'Click to switch between Black Hole & Night Tide ASCII streams';
-                asciiHero.addEventListener('click', () => {
-                    heroAsciiMode = heroAsciiMode === 'blackhole' ? 'nighttide' : 'blackhole';
-                    updateAsciiHero();
-                });
-            }
-            updateAsciiHero();
-            setInterval(updateAsciiHero, 80);
-
-            // Ancillary minimal ASCII animations
-            updateAsciiNightTide();
-            setInterval(updateAsciiNightTide, 80);
-
+            // Ancillary badge ASCII animations
             updateAsciiWatching();
             setInterval(updateAsciiWatching, 1200);
 
@@ -2173,12 +2146,6 @@
 
             updateAsciiGoldfish();
             setInterval(updateAsciiGoldfish, 500);
-
-            updateAsciiClover();
-            setInterval(updateAsciiClover, 800);
-
-            updateAsciiSnowman();
-            setInterval(updateAsciiSnowman, 700);
 
             setInterval(updateSpinners, 90);
             setInterval(updateAsciiEq, 100);
