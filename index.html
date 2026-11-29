@@ -984,10 +984,14 @@
     </section>
     
     <!-- Dispatches Section -->
-    <section id="dispatches" class="py-24 md:py-32 px-6 relative">
-        <div class="max-w-7xl mx-auto">
+    <section id="dispatches" class="py-24 md:py-32 px-6 relative overflow-hidden">
+        <!-- Background ASCII Art: JIN2 WATCHING (Authentic Eyes - No Box) -->
+        <div class="bg-ascii-layer absolute inset-x-0 top-0 sm:top-2 w-full max-w-5xl mx-auto flex justify-center overflow-hidden opacity-60 sm:opacity-70 pointer-events-none select-none" aria-hidden="true">
+            <img src="img/ascii/watching.webp" alt="JIN2 Watching ASCII Art" class="w-[520px] sm:w-[680px] md:w-[840px] max-w-none h-auto object-contain" loading="eager">
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
-                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ dispatches.analysis ]─┐
+                <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ dispatches.analysis ]─┐</p>
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">> fetch medium.com/@udiii</p>
                 <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">DISPATCHES & ANALYSIS <span class="ascii-spinner">⠋</span></h2>
             </div>
@@ -1881,8 +1885,8 @@
             if (!container) return;
             
             container.innerHTML = TIMELINE.map((entry, i) => {
-                // Requirement: keep Data Analyst Intern - ABP Network (i=2) and Max Life insurance (i=4) on left side of line
-                const isLeft = (i === 2 || i === 4);
+                // Alternating timeline: Pluc.TV (i=0), ABP Intern (i=2), Max Life Intern (i=4) on left side of line
+                const isLeft = (i % 2 === 0);
                 return `
                 <div class="timeline-item relative ${isLeft ? 'timeline-item-left' : 'timeline-item-right'} pl-8 md:pl-0 reveal stagger-${Math.min(i + 1, 8)}">
                     <div class="absolute left-0 top-1 w-6 h-6 timeline-dot ${i === 0 ? 'bg-accent border-accent' : ''}"></div>
