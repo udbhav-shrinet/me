@@ -538,13 +538,15 @@
             user-select: none;
             font-family: 'JetBrains Mono', monospace;
             color: #c084fc;
-            opacity: 0.16;
+            opacity: 0.36;
             line-height: 1.15;
+            text-shadow: 0 0 10px rgba(192, 132, 252, 0.35);
             transition: opacity 0.3s ease;
         }
         body.light .bg-ascii-art {
             color: #7c3aed;
-            opacity: 0.12;
+            opacity: 0.25;
+            text-shadow: 0 0 8px rgba(124, 58, 237, 0.2);
         }
         body.light .ascii-music-bar {
             color: #7c3aed;
@@ -725,8 +727,8 @@
     <!-- Dossier Section -->
     <section id="dossier" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 BUTTERFLY -->
-        <div class="absolute right-2 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
-            <pre class="bg-ascii-art text-[9px] sm:text-xs text-right whitespace-pre" id="bg-ascii-butterfly"></pre>
+        <div class="absolute right-2 sm:right-6 lg:right-16 top-12 sm:top-16 pointer-events-none select-none z-0 block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-[11px] md:text-xs text-right whitespace-pre" id="bg-ascii-butterfly"></pre>
         </div>
         <div class="max-w-7xl mx-auto space-y-16 relative z-10">
             <!-- Section Header -->
@@ -862,8 +864,8 @@
     <!-- Systems Section -->
     <section id="systems" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 WATCHING -->
-        <div class="absolute right-4 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
-            <pre class="bg-ascii-art text-[9px] sm:text-xs text-right whitespace-pre" id="bg-ascii-watching"></pre>
+        <div class="absolute right-2 sm:right-6 lg:right-16 top-12 sm:top-16 pointer-events-none select-none z-0 block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-[11px] md:text-xs text-right whitespace-pre" id="bg-ascii-watching"></pre>
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
@@ -917,8 +919,8 @@
     <!-- Honors Section -->
     <section id="honors" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 GOOD-LUCK -->
-        <div class="absolute right-4 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
-            <pre class="bg-ascii-art text-[9px] sm:text-xs text-emerald-400 whitespace-pre text-right" id="bg-ascii-goodluck"></pre>
+        <div class="absolute right-2 sm:right-6 lg:right-16 top-12 sm:top-16 pointer-events-none select-none z-0 block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-[11px] md:text-xs text-emerald-400 whitespace-pre text-right" id="bg-ascii-goodluck"></pre>
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
@@ -941,8 +943,8 @@
     <!-- Transmit Section -->
     <section id="transmit" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 GOLDFISH -->
-        <div class="absolute right-4 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
-            <pre class="bg-ascii-art text-[9px] sm:text-xs text-right whitespace-pre" id="bg-ascii-goldfish"></pre>
+        <div class="absolute right-2 sm:right-6 lg:right-16 top-12 sm:top-16 pointer-events-none select-none z-0 block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-[11px] md:text-xs text-right whitespace-pre" id="bg-ascii-goldfish"></pre>
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
@@ -1056,8 +1058,8 @@
     <!-- Soundtrack Section -->
     <section id="soundtrack" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 NIGHT-TIDE -->
-        <div class="absolute inset-x-0 top-12 overflow-hidden pointer-events-none select-none z-0 flex justify-center" aria-hidden="true">
-            <pre class="bg-ascii-art text-[9px] sm:text-xs text-center whitespace-pre" id="bg-ascii-nighttide"></pre>
+        <div class="absolute inset-x-0 top-10 sm:top-14 overflow-hidden pointer-events-none select-none z-0 flex justify-center" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-[11px] md:text-xs text-center whitespace-pre" id="bg-ascii-nighttide"></pre>
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
@@ -1081,8 +1083,8 @@
     <!-- Exposures Section -->
     <section id="exposures" class="py-24 md:py-32 px-6 relative overflow-hidden">
         <!-- Background ASCII Art: JIN2 SNOWMAN -->
-        <div class="absolute right-4 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
-            <pre class="bg-ascii-art text-[9px] sm:text-xs text-right whitespace-pre" id="bg-ascii-snowman"></pre>
+        <div class="absolute right-2 sm:right-6 lg:right-16 top-12 sm:top-16 pointer-events-none select-none z-0 block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-[11px] md:text-xs text-right whitespace-pre" id="bg-ascii-snowman"></pre>
         </div>
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-12 reveal">
@@ -1676,121 +1678,301 @@
             snowmanIdx = (snowmanIdx + 1) % SNOWMAN_FRAMES.length;
         }
 
-        // ============ BACKGROUND ASCII WATERMARKS (JIN2-ASCII SUITE) ============
-        function initBackgroundAscii() {
+        // ============ MOVING BACKGROUND ASCII ART SUITE (JIN2-ASCII) ============
+        const BUTTERFLY_FORE = [[0.0, 0.06], [0.3, 0.42], [0.78, 0.62], [1.02, 0.52], [0.9, 0.2], [0.5, 0.0]];
+        const BUTTERFLY_HIND = [[0.0, -0.02], [0.5, -0.04], [0.68, -0.3], [0.5, -0.6], [0.22, -0.66], [0.04, -0.3]];
+
+        function inPoly(x, y, poly) {
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                const xi = poly[i][0], yi = poly[i][1];
+                const xj = poly[j][0], yj = poly[j][1];
+                const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+                if (intersect) inside = !inside;
+            }
+            return inside;
+        }
+
+        function getButterflyFrame(t, W=56, H=13) {
+            const flap = Math.sin(t * 3.5);
+            const wingScaleX = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(t * 3.5));
+            const wingDipY = flap * 0.08;
+            const chars = " ·:-=+*#%@";
+            const rows = [];
+            for (let row = 0; row < H; row++) {
+                const y = ((H - 1 - row) / (H - 1) - 0.5) * 1.5;
+                let line = "";
+                for (let col = 0; col < W; col++) {
+                    const rawX = (col / (W - 1) - 0.5) * 2.4;
+                    const x = Math.abs(rawX);
+                    if (x < 0.14 && y > 0.42 && Math.abs(y - 0.42 - x * 1.6) < 0.07) {
+                        line += rawX < 0 ? "\\" : "/";
+                        continue;
+                    }
+                    if (x < 0.04 && Math.abs(y) < 0.40) {
+                        line += Math.abs(y) < 0.30 ? "|" : ".";
+                        continue;
+                    }
+                    const wx = (x - 0.04) / wingScaleX;
+                    const wy = y + wingDipY;
+                    if (inPoly(wx, wy, BUTTERFLY_FORE) || inPoly(wx, wy, BUTTERFLY_HIND)) {
+                        const dist = Math.hypot(wx, wy);
+                        const val = Math.max(0.1, 1.0 - dist * 0.75);
+                        const idx = Math.min(chars.length - 1, Math.max(0, Math.floor(val * (chars.length - 1))));
+                        line += chars[idx];
+                    } else {
+                        line += " ";
+                    }
+                }
+                rows.push(line);
+            }
+            return rows.join("\n");
+        }
+
+        const GOLDFISH_RAW = [
+            [688, 190], [670, 165], [640, 140], [600, 126], [540, 115], [470, 104], [430, 60], [390, 30], [350, 10], [338, 40], [322, 90], [308, 140], [305, 168], [320, 195],
+            [326, 210], [260, 212], [180, 215], [110, 225], [40, 245], [100, 265], [170, 285], [230, 300], [255, 318], [248, 360], [250, 420], [258, 480], [262, 525], [285, 470], [310, 410], [330, 355], [340, 314],
+            [320, 312], [360, 318], [400, 328], [450, 334], [470, 332], [455, 390], [440, 440], [416, 485], [405, 430], [402, 380], [410, 333],
+            [510, 326], [570, 308], [620, 282], [660, 250], [684, 222]
+        ];
+        const GOLDFISH_XS = GOLDFISH_RAW.map(p => p[0]), GOLDFISH_YS = GOLDFISH_RAW.map(p => p[1]);
+        const GOLDFISH_MIN_X = Math.min(...GOLDFISH_XS), GOLDFISH_MAX_X = Math.max(...GOLDFISH_XS);
+        const GOLDFISH_MIN_Y = Math.min(...GOLDFISH_YS), GOLDFISH_MAX_Y = Math.max(...GOLDFISH_YS);
+        const GOLDFISH_POLY = GOLDFISH_RAW.map(p => [(p[0] - GOLDFISH_MIN_X) / (GOLDFISH_MAX_X - GOLDFISH_MIN_X), (p[1] - GOLDFISH_MIN_Y) / (GOLDFISH_MAX_Y - GOLDFISH_MIN_Y)]);
+
+        function getGoldfishFrame(t, W=56, H=13) {
+            const chars = " ·:-=+*#%@";
+            const rows = [];
+            const poly = GOLDFISH_POLY.map(([px, py]) => {
+                const sway = px < 0.5 ? Math.sin(t * 3.5 + px * 8.0) * (0.5 - px) * 0.35 : 0;
+                return [px, py + sway];
+            });
+
+            for (let row = 0; row < H; row++) {
+                const y = row / (H - 1);
+                let line = "";
+                for (let col = 0; col < W; col++) {
+                    const x = col / (W - 1);
+                    if (inPoly(x, y, poly)) {
+                        if (Math.pow(x - 0.88, 2) + Math.pow(y - 0.36, 2) < 0.0008) {
+                            line += "O";
+                            continue;
+                        }
+                        const dist = Math.hypot(x - 0.68, y - 0.46);
+                        const val = Math.max(0.1, 1.0 - dist * 1.25);
+                        const idx = Math.min(chars.length - 1, Math.max(0, Math.floor(val * (chars.length - 1))));
+                        line += chars[idx];
+                    } else {
+                        line += " ";
+                    }
+                }
+                rows.push(line);
+            }
+            return rows.join("\n");
+        }
+
+        function getGoodLuckFrame(t, W=46, H=13) {
+            const chars = " ·:-=+*#%@";
+            const rot = t * 1.5;
+            const cosR = Math.cos(rot);
+            const rows = [];
+            const sweep = (t * 2.0) % 6.0 - 3.0;
+
+            for (let row = 0; row < H; row++) {
+                const y = ((row / (H - 1)) - 0.45) * 2.2;
+                let line = "";
+                for (let col = 0; col < W; col++) {
+                    const rawX = ((col / (W - 1)) - 0.5) * 2.2 * (W / (H * 2.0));
+                    const curve = Math.pow(y - 0.2, 2) * 0.25;
+                    if (y > 0.1 && y < 0.95 && Math.abs(rawX - curve) < 0.04) {
+                        line += "|";
+                        continue;
+                    }
+                    let maxVal = 0;
+                    const angles = [-144, -52, 140, 45];
+                    for (let i = 0; i < 4; i++) {
+                        const angRad = angles[i] * Math.PI / 180;
+                        const lx0 = Math.cos(angRad) * 0.38;
+                        const ly0 = Math.sin(angRad) * 0.38;
+                        const lx = lx0 * cosR;
+                        const ly = ly0;
+                        const dx = (rawX - lx) / (0.28 * Math.max(0.3, Math.abs(cosR) * 0.7 + 0.3));
+                        const dy = (y - ly) / 0.28;
+                        const d = Math.hypot(dx, dy);
+                        if (d < 1.0) {
+                            let val = Math.max(0.0, 1.0 - d);
+                            if (Math.abs(rawX - sweep) < 0.35) val *= 1.4;
+                            if (val > maxVal) maxVal = val;
+                        }
+                    }
+                    if (maxVal > 0.15) {
+                        const idx = Math.min(chars.length - 1, Math.max(0, Math.floor(maxVal * (chars.length - 1))));
+                        line += chars[idx];
+                    } else {
+                        line += " ";
+                    }
+                }
+                rows.push(line);
+            }
+            return rows.join("\n");
+        }
+
+        function getWatchingFrame(t, W=54, H=9) {
+            const phase = t % 6.0;
+            let blink = false;
+            let glanceX = 0;
+            if (phase > 5.5 && phase < 5.8) blink = true;
+            else if (phase >= 1.5 && phase < 3.2) glanceX = -0.35;
+            else if (phase >= 3.5 && phase < 5.0) glanceX = 0.35;
+            
+            const eyes = [
+                [0.26, 0.45, 0.15, 0.45],
+                [0.44, 0.45, 0.15, 0.45],
+                [0.72, 0.50, 0.14, 0.40],
+                [0.88, 0.50, 0.14, 0.40]
+            ];
+            const rows = [];
+            for (let row = 0; row < H; row++) {
+                const ny = row / (H - 1);
+                let line = "";
+                for (let col = 0; col < W; col++) {
+                    const nx = col / (W - 1);
+                    let char = " ";
+                    for (const [ex, ey, ew, eh] of eyes) {
+                        const dx = (nx - ex) / (ew * 0.5);
+                        const dy = (ny - ey) / (eh * 0.5);
+                        if (Math.abs(dx) <= 1.0) {
+                            if (blink) {
+                                if (Math.abs(dy) < 0.25) char = "-";
+                            } else {
+                                const bound = Math.max(0, 1.0 - dx * dx);
+                                if (Math.abs(dy) <= bound) {
+                                    const pr = Math.hypot(dx - glanceX, dy * 1.3);
+                                    if (pr < 0.28) char = "@";
+                                    else if (pr < 0.65) char = "#";
+                                    else char = "-";
+                                }
+                            }
+                        }
+                    }
+                    line += char;
+                }
+                rows.push(line);
+            }
+            return rows.join("\n");
+        }
+
+        const SNOW_FLAKES = [
+            [0.12, 0.05, 0.4], [0.24, 0.35, 0.5], [0.38, 0.15, 0.35], [0.65, 0.22, 0.45],
+            [0.78, 0.08, 0.4], [0.88, 0.45, 0.55], [0.18, 0.75, 0.35], [0.82, 0.82, 0.45],
+            [0.08, 0.55, 0.5], [0.92, 0.65, 0.4], [0.32, 0.88, 0.5], [0.70, 0.85, 0.35]
+        ];
+
+        function getSnowmanFrame(t, W=46, H=13) {
+            const chars = " ·:-=+*#%@";
+            const rows = [];
+            const activeFlakes = SNOW_FLAKES.map(([fx, fy, spd]) => [
+                fx + Math.sin(t * 1.5 + fx * 10) * 0.02,
+                (fy + t * spd * 0.25) % 1.0
+            ]);
+            for (let row = 0; row < H; row++) {
+                const ny = row / (H - 1);
+                let line = "";
+                for (let col = 0; col < W; col++) {
+                    const nx = col / (W - 1);
+                    let val = 0.0;
+                    let isFeature = false;
+                    let featureChar = "";
+                    const dh = Math.hypot((nx - 0.5) * 1.6, ny - 0.22);
+                    if (dh < 0.16) {
+                        if (Math.abs(ny - 0.20) < 0.035 && Math.abs(Math.abs(nx - 0.5) - 0.05) < 0.02) {
+                            isFeature = true; featureChar = "O";
+                        } else if (Math.abs(ny - 0.26) < 0.025 && Math.abs(nx - 0.5) < 0.05) {
+                            isFeature = true; featureChar = "v";
+                        } else {
+                            val = Math.max(val, 1.0 - dh / 0.16);
+                        }
+                    }
+                    const dm = Math.hypot((nx - 0.5) * 1.5, ny - 0.52);
+                    if (dm < 0.20 && !isFeature) {
+                        if (Math.abs(nx - 0.5) < 0.025 && (Math.abs(ny - 0.46) < 0.03 || Math.abs(ny - 0.58) < 0.03)) {
+                            isFeature = true; featureChar = "o";
+                        } else {
+                            val = Math.max(val, 1.0 - dm / 0.20);
+                        }
+                    }
+                    const db = Math.hypot((nx - 0.5) * 1.4, ny - 0.82);
+                    if (db < 0.25 && !isFeature) {
+                        val = Math.max(val, 1.0 - db / 0.25);
+                    }
+                    if (isFeature) {
+                        line += featureChar;
+                    } else if (val > 0.15) {
+                        const idx = Math.min(chars.length - 1, Math.max(0, Math.floor(val * (chars.length - 1))));
+                        line += chars[idx];
+                    } else {
+                        const nearFlake = activeFlakes.some(([sx, sy]) => Math.abs(nx - sx) < 0.025 && Math.abs(ny - sy) < 0.04);
+                        if (nearFlake) line += ((nx * 10) % 2 > 1 ? "*" : "·");
+                        else line += " ";
+                    }
+                }
+                rows.push(line);
+            }
+            return rows.join("\n");
+        }
+
+        let bgAnimT = 0;
+        function updateAllBackgroundAscii() {
             // 1. Black Hole in Hero Background
             const bgBlackHole = document.getElementById('bg-ascii-blackhole');
             if (bgBlackHole) {
-                const w = Math.min(window.innerWidth > 768 ? 72 : 44, 76);
-                const h = 12;
-                bgBlackHole.textContent = getBlackHoleFrame(2.4, w, h).join('\n');
+                const w = Math.min(window.innerWidth > 768 ? 76 : 46, 80);
+                bgBlackHole.textContent = getBlackHoleFrame(bgAnimT, w, 12).join('\n');
             }
 
-            // 2. Butterfly in Dossier Background
+            // 2. Butterfly in Dossier Background (actively flapping)
             const bgButterfly = document.getElementById('bg-ascii-butterfly');
             if (bgButterfly) {
-                bgButterfly.textContent = [
-                    "                             /    /                             ",
-                    "        :::---               //  //               ---:::        ",
-                    "    .:::::-----====           ////           ====-----:::::.    ",
-                    "     :::-----=====++++++       ..       ++++++=====-----:::     ",
-                    "      :-----=====+++++****     ||     ****+++++=====-----:      ",
-                    "       ----=====++++******##   ||   ##******++++=====----       ",
-                    "           ====++++*****###### || ######*****++++====           ",
-                    "                +++****#####   ||   #####****+++                ",
-                    "                  +****#####%%%||%%%#####****+                  ",
-                    "                 ++*****######%||%######*****++                 ",
-                    "               =++++******#####||#####******++++=               ",
-                    "              ===+++++********#||#********+++++===              ",
-                    "               ===+++++++***** .. *****+++++++===               ",
-                    "                =====+++++++        +++++++=====                ",
-                    "                  =======++          ++=======                  "
-                ].join('\n');
+                const w = Math.min(window.innerWidth > 768 ? 56 : 38, 58);
+                bgButterfly.textContent = getButterflyFrame(bgAnimT, w, 13);
             }
 
-            // 3. Watching Eyes in Systems Background
+            // 3. Watching Eyes in Systems Background (glancing & blinking)
             const bgWatching = document.getElementById('bg-ascii-watching');
             if (bgWatching) {
-                bgWatching.textContent = [
-                    "                                                                ",
-                    "            --        -                                         ",
-                    "          --##--    --#--               ---        ---          ",
-                    "         --#@@#--  -##@##-            ---#---    --##--         ",
-                    "           ----     -----            --#@@@#--  --#@@##--       ",
-                    "                                      -------    ------         ",
-                    "                         ----     ---   ---        --           ",
-                    "                        -#@##-  -##@#-                          ",
-                    "                         ----    ----                           "
-                ].join('\n');
+                const w = Math.min(window.innerWidth > 768 ? 54 : 36, 56);
+                bgWatching.textContent = getWatchingFrame(bgAnimT, w, 9);
             }
 
-            // 4. Good Luck Clover in Honors Background
+            // 4. Good Luck Clover in Honors Background (3D turning)
             const bgGoodLuck = document.getElementById('bg-ascii-goodluck');
             if (bgGoodLuck) {
-                bgGoodLuck.textContent = [
-                    "                    .::.    --==-:                    ",
-                    "                  .-=+++=:.-+*##+-:                   ",
-                    "                  :=+#%*+-.-=+*+=-                    ",
-                    "                   :-===-:  .:::.                     ",
-                    "                    -===-:  :----:                    ",
-                    "                  .-+*%#+-||=+##*=:                   ",
-                    "                  .:=+*+=- |=+**+=:                   ",
-                    "                    .:::   | :--:.                    ",
-                    "                           |                          ",
-                    "                            |                         ",
-                    "                            ||                        "
-                ].join('\n');
+                const w = Math.min(window.innerWidth > 768 ? 46 : 32, 48);
+                bgGoodLuck.textContent = getGoodLuckFrame(bgAnimT, w, 13);
             }
 
-            // 5. Night Tide in Soundtrack Background
+            // 5. Night Tide in Soundtrack Background (rolling ocean swell)
             const bgNightTide = document.getElementById('bg-ascii-nighttide');
             if (bgNightTide) {
-                const w = Math.min(window.innerWidth > 768 ? 80 : 46, 84);
-                const h = 8;
-                bgNightTide.textContent = getNightTideRows(1.8, w, h).join('\n');
+                const w = Math.min(window.innerWidth > 768 ? 78 : 44, 80);
+                bgNightTide.textContent = getNightTideRows(bgAnimT, w, 8).join('\n');
             }
 
-            // 6. Goldfish in Transmit Background
+            // 6. Goldfish in Transmit Background (swimming & tail swaying)
             const bgGoldfish = document.getElementById('bg-ascii-goldfish');
             if (bgGoldfish) {
-                bgGoldfish.textContent = [
-                    "                                                                ",
-                    "                             ========                           ",
-                    "                            ====+++++++++                       ",
-                    "                           ++++++++*****************            ",
-                    "                          ++++*********###########*********++   ",
-                    "                            *******####################*(o)**++ ",
-                    "     :::::-----======++++++******######%%%%%%%%%%%######******  ",
-                    "       :::------=====++++++******#######%%%%%%%%%%######***     ",
-                    "                    ===++++++*******#################           ",
-                    "                     ====++++       ******                      ",
-                    "                     =======        +++**                       ",
-                    "                     ----==         ++++                        ",
-                    "                     ----           ===                         ",
-                    "                      ::                                        "
-                ].join('\n');
+                const w = Math.min(window.innerWidth > 768 ? 56 : 38, 58);
+                bgGoldfish.textContent = getGoldfishFrame(bgAnimT, w, 13);
             }
 
-            // 7. Snowman in Exposures Background
+            // 7. Snowman in Exposures Background (falling snow drifting)
             const bgSnowman = document.getElementById('bg-ascii-snowman');
             if (bgSnowman) {
-                bgSnowman.textContent = [
-                    "              ·**           **·                   ",
-                    "       **             :-==-: *··                  ",
-                    "    ·*  **·          :O##O:*·         ···         ",
-                    "                  **·:vvvvv:                      ",
-                    " ···          ·*       ::::             ··        ",
-                    "              ·*     :-====-:                     ",
-                    "     ***            :-+*oo*+-:   ··               ",
-                    "         *·· ··**   :-+*oo*+-:                    ",
-                    "                     :-====-:      ***            ",
-                    "            ··     ·::--==--::·                   ",
-                    "                  ·:-=+****+=-:·                  ",
-                    "      ***         :-=+*#%%#*+=-:               ** ",
-                    "  ···             ·:-=+****+=-:·             ***  ",
-                    " ····             *·:---==---:·                   "
-                ].join('\n');
+                const w = Math.min(window.innerWidth > 768 ? 46 : 32, 48);
+                bgSnowman.textContent = getSnowmanFrame(bgAnimT, w, 13);
             }
+
+            bgAnimT += 0.08;
         }
 
         // ASCII Spinners
@@ -2239,8 +2421,8 @@
             setupScrollReveal();
             setupFooterDate();
             setupSmoothScroll();
-            initBackgroundAscii();
-            window.addEventListener('resize', initBackgroundAscii, { passive: true });
+            updateAllBackgroundAscii();
+            setInterval(updateAllBackgroundAscii, 90);
             
             // Hero ASCII Stream & interactive toggle
             const asciiHero = document.getElementById('ascii-animation');
