@@ -269,6 +269,15 @@
             transform: translateY(-4px);
             box-shadow: 0 20px 40px -20px rgba(192, 132, 252, 0.08);
         }
+        .card.border-accent {
+            border-color: #c084fc !important;
+        }
+        .card.border-accent:hover {
+            border-color: #d8b4fe !important;
+        }
+        body.light .card.border-accent {
+            border-color: #7c3aed !important;
+        }
         
         .photo-item {
             position: relative;
@@ -504,25 +513,25 @@
                 transform: translateX(-50%);
             }
             .timeline-item-left {
-                width: calc(50% - 24px) !important;
+                width: calc(50% - 32px) !important;
                 margin-right: auto !important;
                 margin-left: 0 !important;
                 padding-left: 0 !important;
                 padding-right: 0 !important;
             }
             .timeline-item-left .timeline-dot {
-                left: calc(100% + 12px) !important;
+                left: calc(100% + 20px) !important;
                 right: auto !important;
             }
             .timeline-item-right {
-                width: calc(50% - 24px) !important;
+                width: calc(50% - 32px) !important;
                 margin-left: auto !important;
                 margin-right: 0 !important;
                 padding-left: 0 !important;
                 padding-right: 0 !important;
             }
             .timeline-item-right .timeline-dot {
-                right: calc(100% + 12px) !important;
+                right: calc(100% + 20px) !important;
                 left: auto !important;
             }
         }
@@ -761,8 +770,8 @@
         </div>
         
         <!-- Background ASCII Art: JIN2 BLACK-HOLE (Authentic) -->
-        <div class="bg-ascii-layer absolute inset-0 overflow-hidden flex items-center justify-center opacity-35 sm:opacity-40" aria-hidden="true">
-            <img src="img/ascii/black_hole.webp" alt="JIN2 Black Hole ASCII Art" class="w-[640px] sm:w-[840px] md:w-[1040px] max-w-none h-auto object-contain" style="width: min(1040px, 95vw);" loading="eager">
+        <div class="bg-ascii-layer absolute inset-0 overflow-hidden flex items-center justify-center opacity-35 sm:opacity-40 pointer-events-none select-none" aria-hidden="true">
+            <img src="img/ascii/black_hole.webp" alt="JIN2 Black Hole ASCII Art" class="w-[589px] sm:w-[773px] md:w-[956px] max-w-none h-auto object-contain" style="width: min(956px, 92vw); -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 72%); mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 72%); filter: none;" loading="eager">
         </div>
         
         <!-- Hero Name & Title -->
@@ -822,40 +831,35 @@
                 <h2 class="font-display text-4xl md:text-5xl font-normal tracking-tight">DOSSIER <span class="ascii-spinner">⠋</span></h2>
             </div>
             
-            <!-- Top: Bio (Left) & Timeline (Right) -->
-            <div class="grid lg:grid-cols-2 gap-12 items-start">
-                <!-- Left: Bio -->
-                <div class="space-y-8 reveal stagger-1">
-                    <div class="card p-8">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="font-display text-xl font-normal text-textPrimary">Hello, I'm Udbhav.</h3>
-                            <div class="flex items-center gap-3">
-                                <span class="font-mono text-xs text-accent">~/.whoami</span>
-                                <span id="ascii-butterfly" class="font-mono text-xs text-accent" title="Butterfly · JIN2">ƸӜƷ</span>
-                            </div>
-                        </div>
-                        <div class="prose prose-invert max-w-none text-textSecondary leading-relaxed space-y-4 text-sm md:text-base">
-                            <p>I’m Udbhav Shrinet, a <strong class="text-textPrimary">Data Scientist</strong> at <strong class="text-textPrimary">Pluc.TV</strong> focused on full-site monitoring, multi-platform analytics, and AI-driven automation. I specialize in <strong class="text-textPrimary">Python, SQL, BigQuery, GA4, Google Search Console (GSC)</strong>, and <strong class="text-textPrimary">Looker Studio</strong> to track end-to-end website performance, SEO, and cross-platform metrics across channels like YouTube.</p>
-                            <p>Beyond monitoring and reporting, I implement sentiment analysis and build automated ML models and data pipelines tailored to Pluc.TV’s brand and partner collaborations. My work focuses on connecting search trends and traffic spikes with audience feedback to surface emerging content ideas early, while building clean datasets and automated reporting systems that empower content and growth teams to make data-driven decisions.</p>
-                            <p>Previously at <strong class="text-textPrimary">ABP Network</strong>, I architected centralized newsroom intelligence dashboards, AI-powered competitive intelligence engines, and predictive page view forecasting models. I’m deeply interested in AI, fintech, media analytics, and building scalable tech products.</p>
+            <!-- About Me (Bio) -->
+            <div class="max-w-4xl mx-auto reveal stagger-1">
+                <div class="card p-8 md:p-10 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-display text-2xl font-normal text-textPrimary">Hello, I'm Udbhav.</h3>
+                        <div class="flex items-center gap-3">
+                            <span class="font-mono text-xs text-accent">~/.whoami</span>
+                            <span id="ascii-butterfly" class="font-mono text-xs text-accent" title="Butterfly · JIN2">ƸӜƷ</span>
                         </div>
                     </div>
-                    
-                    <!-- Background Butterfly ASCII Art (Left Side, Same Size as Right, No Box) -->
-                    <div class="bg-ascii-layer relative w-full flex justify-center overflow-hidden opacity-40 sm:opacity-45 pointer-events-none select-none pt-2" aria-hidden="true">
-                        <img src="img/ascii/butterfly.webp" alt="JIN2 Butterfly ASCII Art" class="w-[616px] sm:w-[836px] md:w-[1056px] max-w-none h-auto object-contain" style="width: min(1056px, 120vw);" loading="eager">
+                    <div class="prose prose-invert max-w-none text-textSecondary leading-relaxed space-y-4 text-base">
+                        <p>I’m Udbhav Shrinet, a <strong class="text-textPrimary">Data Scientist</strong> at <strong class="text-textPrimary">Pluc.TV</strong> focused on full-site monitoring, multi-platform analytics, and AI-driven automation. I specialize in <strong class="text-textPrimary">Python, SQL, BigQuery, GA4, Google Search Console (GSC)</strong>, and <strong class="text-textPrimary">Looker Studio</strong> to track end-to-end website performance, SEO, and cross-platform metrics across channels like YouTube.</p>
+                        <p>Beyond monitoring and reporting, I implement sentiment analysis and build automated ML models and data pipelines tailored to Pluc.TV’s brand and partner collaborations. My work focuses on connecting search trends and traffic spikes with audience feedback to surface emerging content ideas early, while building clean datasets and automated reporting systems that empower content and growth teams to make data-driven decisions.</p>
+                        <p>Previously at <strong class="text-textPrimary">ABP Network</strong>, I architected centralized newsroom intelligence dashboards, AI-powered competitive intelligence engines, and predictive page view forecasting models. I’m deeply interested in AI, fintech, media analytics, and building scalable tech products.</p>
                     </div>
                 </div>
-                
-                <!-- Right: Timeline -->
-                <div class="relative pl-4 md:pl-8 reveal stagger-2">
-                    <div class="flex items-center justify-between mb-6">
-                        <h3 class="font-display text-xl font-normal text-textPrimary">Career & Education</h3>
-                        <span class="font-mono text-xs text-textMuted">> git log --oneline</span>
+            </div>
+            
+            <!-- Career & Education Experience (Under About Me) -->
+            <div class="max-w-5xl mx-auto reveal stagger-2">
+                <div class="flex items-center justify-between mb-8 pb-4 border-b border-voidBorder">
+                    <div>
+                        <p class="font-mono text-xs text-textMuted tracking-wider mb-1">┌─[ career.trajectory ]─────────────────────────────┐</p>
+                        <h3 class="font-display text-2xl font-normal text-textPrimary">Career & Education</h3>
                     </div>
-                    <div class="timeline space-y-8" id="timeline">
-                        <!-- Populated by JS -->
-                    </div>
+                    <span class="font-mono text-xs text-textMuted">> git log --oneline</span>
+                </div>
+                <div class="timeline space-y-8 relative" id="timeline">
+                    <!-- Populated by JS -->
                 </div>
             </div>
 
@@ -876,7 +880,7 @@
 
             <!-- Bottom: Upstream Open Source Telemetry (Full Width) -->
             <div class="reveal stagger-4">
-                <div class="card p-8 space-y-8">
+                <div class="card p-8 space-y-8 border border-accent shadow-[0_0_24px_rgba(192,132,252,0.16)]">
                     <!-- Header -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-voidBorder">
                         <div>
