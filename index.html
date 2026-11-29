@@ -616,8 +616,8 @@
             mix-blend-mode: screen;
             opacity: 0.46;
             transition: opacity 0.3s ease;
-            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 96%);
-            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 96%);
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 78%);
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 78%);
         }
         .bg-ascii-layer video,
         .bg-ascii-layer img {
@@ -625,7 +625,12 @@
             height: auto;
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 0 16px rgba(192, 132, 252, 0.35));
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            filter: none !important;
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 78%);
+            mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 78%);
         }
         body.light .bg-ascii-layer {
             mix-blend-mode: multiply;
@@ -634,7 +639,7 @@
         }
         body.light .bg-ascii-layer video,
         body.light .bg-ascii-layer img {
-            filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.12));
+            filter: none !important;
         }
         /* Ambient Background ASCII Watermarks (JIN2) */
         .bg-ascii-art {
@@ -1909,7 +1914,7 @@
                     ${i === 0 ? `
                     <!-- Background Butterfly ASCII Art (Left Side, Below/Next to Pluc.TV) -->
                     <div class="bg-ascii-layer relative w-full flex justify-center items-center overflow-hidden opacity-45 sm:opacity-55 pointer-events-none select-none py-4" aria-hidden="true">
-                        <img src="img/ascii/butterfly.webp" alt="JIN2 Butterfly ASCII Art" class="w-[380px] sm:w-[480px] md:w-[560px] max-w-none h-auto object-contain" style="width: min(560px, 95vw);" loading="eager">
+                        <img src="img/ascii/butterfly.webp" alt="JIN2 Butterfly ASCII Art" class="w-[760px] sm:w-[960px] md:w-[1120px] max-w-none h-auto object-contain" style="width: min(1120px, 150vw);" loading="eager">
                     </div>
                     ` : ''}
                 </div>
