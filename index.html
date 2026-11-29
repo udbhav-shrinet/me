@@ -532,6 +532,20 @@
             letter-spacing: 2px;
             font-size: 1.1rem;
         }
+        /* Ambient Background ASCII Watermarks (JIN2) */
+        .bg-ascii-art {
+            pointer-events: none;
+            user-select: none;
+            font-family: 'JetBrains Mono', monospace;
+            color: #c084fc;
+            opacity: 0.16;
+            line-height: 1.15;
+            transition: opacity 0.3s ease;
+        }
+        body.light .bg-ascii-art {
+            color: #7c3aed;
+            opacity: 0.12;
+        }
         body.light .ascii-music-bar {
             color: #7c3aed;
         }
@@ -646,6 +660,11 @@
             </div>
         </div>
         
+        <!-- Background ASCII Art: JIN2 BLACK-HOLE -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 flex items-center justify-center" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-xs text-center whitespace-pre relative" id="bg-ascii-blackhole"></pre>
+        </div>
+        
         <!-- ASCII Animation Frame -->
         <div class="relative z-10 px-6 text-center mb-8">
             <div id="ascii-animation" class="ascii-anim" aria-label="ASCII Animation"></div>
@@ -704,8 +723,12 @@
     </section>
     
     <!-- Dossier Section -->
-    <section id="dossier" class="py-24 md:py-32 px-6 relative">
-        <div class="max-w-7xl mx-auto space-y-16">
+    <section id="dossier" class="py-24 md:py-32 px-6 relative overflow-hidden">
+        <!-- Background ASCII Art: JIN2 BUTTERFLY -->
+        <div class="absolute right-2 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-xs text-right whitespace-pre" id="bg-ascii-butterfly"></pre>
+        </div>
+        <div class="max-w-7xl mx-auto space-y-16 relative z-10">
             <!-- Section Header -->
             <div class="text-center reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-3">┌─[ dossier.identity ]─┐</p>
@@ -837,8 +860,12 @@
     </section>
 
     <!-- Systems Section -->
-    <section id="systems" class="py-24 md:py-32 px-6 relative">
-        <div class="max-w-7xl mx-auto">
+    <section id="systems" class="py-24 md:py-32 px-6 relative overflow-hidden">
+        <!-- Background ASCII Art: JIN2 WATCHING -->
+        <div class="absolute right-4 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-xs text-right whitespace-pre" id="bg-ascii-watching"></pre>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ systems.artifacts ]─┐</p>
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> query --all systems</p>
@@ -888,8 +915,12 @@
 
 
     <!-- Honors Section -->
-    <section id="honors" class="py-24 md:py-32 px-6 relative">
-        <div class="max-w-7xl mx-auto">
+    <section id="honors" class="py-24 md:py-32 px-6 relative overflow-hidden">
+        <!-- Background ASCII Art: JIN2 GOOD-LUCK -->
+        <div class="absolute right-4 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-xs text-emerald-400 whitespace-pre text-right" id="bg-ascii-goodluck"></pre>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ honors.credentials ]─┐</p>
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> ls -la ./honors/</p>
@@ -908,8 +939,12 @@
     </section>
 
     <!-- Transmit Section -->
-    <section id="transmit" class="py-24 md:py-32 px-6 relative">
-        <div class="max-w-7xl mx-auto">
+    <section id="transmit" class="py-24 md:py-32 px-6 relative overflow-hidden">
+        <!-- Background ASCII Art: JIN2 GOLDFISH -->
+        <div class="absolute right-4 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-xs text-right whitespace-pre" id="bg-ascii-goldfish"></pre>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ transmit.terminal ]─┐
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">> init --handshake</p>
@@ -1019,8 +1054,12 @@
     </section>
 
     <!-- Soundtrack Section -->
-    <section id="soundtrack" class="py-24 md:py-32 px-6 relative">
-        <div class="max-w-7xl mx-auto">
+    <section id="soundtrack" class="py-24 md:py-32 px-6 relative overflow-hidden">
+        <!-- Background ASCII Art: JIN2 NIGHT-TIDE -->
+        <div class="absolute inset-x-0 top-12 overflow-hidden pointer-events-none select-none z-0 flex justify-center" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-xs text-center whitespace-pre" id="bg-ascii-nighttide"></pre>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-16 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ soundtrack.stream ]─┐</p>
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> spotify.play --curated</p>
@@ -1040,8 +1079,12 @@
     </section>
 
     <!-- Exposures Section -->
-    <section id="exposures" class="py-24 md:py-32 px-6 relative">
-        <div class="max-w-7xl mx-auto">
+    <section id="exposures" class="py-24 md:py-32 px-6 relative overflow-hidden">
+        <!-- Background ASCII Art: JIN2 SNOWMAN -->
+        <div class="absolute right-4 lg:right-16 top-16 pointer-events-none select-none z-0 hidden md:block" aria-hidden="true">
+            <pre class="bg-ascii-art text-[9px] sm:text-xs text-right whitespace-pre" id="bg-ascii-snowman"></pre>
+        </div>
+        <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center mb-12 reveal">
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-4">┌─[ exposures.darkroom ]─┐</p>
                 <p class="font-mono text-xs text-textMuted tracking-widest uppercase mb-2">> darkroom.render --gallery</p>
@@ -1633,6 +1676,123 @@
             snowmanIdx = (snowmanIdx + 1) % SNOWMAN_FRAMES.length;
         }
 
+        // ============ BACKGROUND ASCII WATERMARKS (JIN2-ASCII SUITE) ============
+        function initBackgroundAscii() {
+            // 1. Black Hole in Hero Background
+            const bgBlackHole = document.getElementById('bg-ascii-blackhole');
+            if (bgBlackHole) {
+                const w = Math.min(window.innerWidth > 768 ? 72 : 44, 76);
+                const h = 12;
+                bgBlackHole.textContent = getBlackHoleFrame(2.4, w, h).join('\n');
+            }
+
+            // 2. Butterfly in Dossier Background
+            const bgButterfly = document.getElementById('bg-ascii-butterfly');
+            if (bgButterfly) {
+                bgButterfly.textContent = [
+                    "                             /    /                             ",
+                    "        :::---               //  //               ---:::        ",
+                    "    .:::::-----====           ////           ====-----:::::.    ",
+                    "     :::-----=====++++++       ..       ++++++=====-----:::     ",
+                    "      :-----=====+++++****     ||     ****+++++=====-----:      ",
+                    "       ----=====++++******##   ||   ##******++++=====----       ",
+                    "           ====++++*****###### || ######*****++++====           ",
+                    "                +++****#####   ||   #####****+++                ",
+                    "                  +****#####%%%||%%%#####****+                  ",
+                    "                 ++*****######%||%######*****++                 ",
+                    "               =++++******#####||#####******++++=               ",
+                    "              ===+++++********#||#********+++++===              ",
+                    "               ===+++++++***** .. *****+++++++===               ",
+                    "                =====+++++++        +++++++=====                ",
+                    "                  =======++          ++=======                  "
+                ].join('\n');
+            }
+
+            // 3. Watching Eyes in Systems Background
+            const bgWatching = document.getElementById('bg-ascii-watching');
+            if (bgWatching) {
+                bgWatching.textContent = [
+                    "                                                                ",
+                    "            --        -                                         ",
+                    "          --##--    --#--               ---        ---          ",
+                    "         --#@@#--  -##@##-            ---#---    --##--         ",
+                    "           ----     -----            --#@@@#--  --#@@##--       ",
+                    "                                      -------    ------         ",
+                    "                         ----     ---   ---        --           ",
+                    "                        -#@##-  -##@#-                          ",
+                    "                         ----    ----                           "
+                ].join('\n');
+            }
+
+            // 4. Good Luck Clover in Honors Background
+            const bgGoodLuck = document.getElementById('bg-ascii-goodluck');
+            if (bgGoodLuck) {
+                bgGoodLuck.textContent = [
+                    "                    .::.    --==-:                    ",
+                    "                  .-=+++=:.-+*##+-:                   ",
+                    "                  :=+#%*+-.-=+*+=-                    ",
+                    "                   :-===-:  .:::.                     ",
+                    "                    -===-:  :----:                    ",
+                    "                  .-+*%#+-||=+##*=:                   ",
+                    "                  .:=+*+=- |=+**+=:                   ",
+                    "                    .:::   | :--:.                    ",
+                    "                           |                          ",
+                    "                            |                         ",
+                    "                            ||                        "
+                ].join('\n');
+            }
+
+            // 5. Night Tide in Soundtrack Background
+            const bgNightTide = document.getElementById('bg-ascii-nighttide');
+            if (bgNightTide) {
+                const w = Math.min(window.innerWidth > 768 ? 80 : 46, 84);
+                const h = 8;
+                bgNightTide.textContent = getNightTideRows(1.8, w, h).join('\n');
+            }
+
+            // 6. Goldfish in Transmit Background
+            const bgGoldfish = document.getElementById('bg-ascii-goldfish');
+            if (bgGoldfish) {
+                bgGoldfish.textContent = [
+                    "                                                                ",
+                    "                             ========                           ",
+                    "                            ====+++++++++                       ",
+                    "                           ++++++++*****************            ",
+                    "                          ++++*********###########*********++   ",
+                    "                            *******####################*(o)**++ ",
+                    "     :::::-----======++++++******######%%%%%%%%%%%######******  ",
+                    "       :::------=====++++++******#######%%%%%%%%%%######***     ",
+                    "                    ===++++++*******#################           ",
+                    "                     ====++++       ******                      ",
+                    "                     =======        +++**                       ",
+                    "                     ----==         ++++                        ",
+                    "                     ----           ===                         ",
+                    "                      ::                                        "
+                ].join('\n');
+            }
+
+            // 7. Snowman in Exposures Background
+            const bgSnowman = document.getElementById('bg-ascii-snowman');
+            if (bgSnowman) {
+                bgSnowman.textContent = [
+                    "              ·**           **·                   ",
+                    "       **             :-==-: *··                  ",
+                    "    ·*  **·          :O##O:*·         ···         ",
+                    "                  **·:vvvvv:                      ",
+                    " ···          ·*       ::::             ··        ",
+                    "              ·*     :-====-:                     ",
+                    "     ***            :-+*oo*+-:   ··               ",
+                    "         *·· ··**   :-+*oo*+-:                    ",
+                    "                     :-====-:      ***            ",
+                    "            ··     ·::--==--::·                   ",
+                    "                  ·:-=+****+=-:·                  ",
+                    "      ***         :-=+*#%%#*+=-:               ** ",
+                    "  ···             ·:-=+****+=-:·             ***  ",
+                    " ····             *·:---==---:·                   "
+                ].join('\n');
+            }
+        }
+
         // ASCII Spinners
         const SPINNER_FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
         let spinnerIdx = 0;
@@ -2079,6 +2239,8 @@
             setupScrollReveal();
             setupFooterDate();
             setupSmoothScroll();
+            initBackgroundAscii();
+            window.addEventListener('resize', initBackgroundAscii, { passive: true });
             
             // Hero ASCII Stream & interactive toggle
             const asciiHero = document.getElementById('ascii-animation');
