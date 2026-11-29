@@ -287,12 +287,12 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
-            filter: grayscale(0.3) contrast(1.1);
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+            filter: grayscale(1) contrast(1.08) brightness(0.95);
         }
         .photo-item:hover img {
             transform: scale(1.08);
-            filter: grayscale(0) contrast(1.15);
+            filter: grayscale(0) contrast(1.12) brightness(1.02);
         }
         .photo-overlay {
             position: absolute;
@@ -495,8 +495,36 @@
             left: 12px;
             top: 0;
             bottom: 0;
-            width: 1px;
-            background: linear-gradient(180deg, #c084fc, transparent);
+            width: 2px;
+            background: linear-gradient(180deg, #c084fc, rgba(192, 132, 252, 0.15));
+        }
+        @media (min-width: 768px) {
+            .timeline::before {
+                left: 50% !important;
+                transform: translateX(-50%);
+            }
+            .timeline-item-left {
+                width: calc(50% - 24px) !important;
+                margin-right: auto !important;
+                margin-left: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            .timeline-item-left .timeline-dot {
+                left: calc(100% + 12px) !important;
+                right: auto !important;
+            }
+            .timeline-item-right {
+                width: calc(50% - 24px) !important;
+                margin-left: auto !important;
+                margin-right: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            .timeline-item-right .timeline-dot {
+                right: calc(100% + 12px) !important;
+                left: auto !important;
+            }
         }
         .timeline-dot {
             position: relative;
@@ -745,16 +773,16 @@
         </div>
         
         <!-- Status Ticker -->
-        <div class="relative z-10 mt-8 md:mt-12 px-6 reveal stagger-2">
-            <div class="max-w-4xl mx-auto p-6 md:py-6 md:px-8 rounded-2xl border border-voidBorder bg-voidCard/80 backdrop-blur font-mono text-base sm:text-lg md:text-xl text-textSecondary flex flex-wrap items-center justify-between gap-4 text-left shadow-2xl">
-                <div class="flex items-center gap-3">
-                    <span class="inline-block w-3.5 h-3.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-                    <span class="text-textPrimary font-bold tracking-wide">STATUS:</span>
-                    <span class="text-textPrimary font-medium">Data Scientist @ Pluc.tv</span>
+        <div class="relative z-10 mt-8 px-6 reveal stagger-2">
+            <div class="max-w-3xl mx-auto p-4 rounded-lg border border-voidBorder bg-voidCard/60 backdrop-blur font-mono text-xs text-textSecondary flex flex-wrap items-center justify-between gap-3 text-left">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-textPrimary font-semibold">STATUS:</span>
+                    <span class="text-textSecondary">Data Scientist @ Pluc.tv</span>
                 </div>
-                <div class="flex items-center gap-4 sm:gap-6 text-textSecondary font-medium">
-                    <span id="live-ist-clock" class="text-textSecondary">--:--:-- IST</span>
-                    <span id="live-year-progress" class="text-accent font-semibold">DAY -- @ PLUC.TV · JOINED NOV 16, 2026</span>
+                <div class="flex items-center gap-4 text-textMuted">
+                    <span id="live-ist-clock">--:--:-- IST</span>
+                    <span id="live-year-progress" class="text-accent">DAY -- @ PLUC.TV · JOINED NOV 16, 2026</span>
                 </div>
             </div>
         </div>
@@ -813,15 +841,9 @@
                         </div>
                     </div>
                     
-                    <!-- Metamorphosis Butterfly ASCII Showcase Panel -->
-                    <div class="card p-6 overflow-hidden relative group">
-                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-voidBorder font-mono text-xs text-textMuted">
-                            <span class="text-textPrimary font-semibold">metamorphosis.stream</span>
-                            <span class="text-accent font-mono text-xs">JIN2.ASCII // BUTTERFLY</span>
-                        </div>
-                        <div class="relative flex items-center justify-center py-6 bg-void/50 rounded-xl overflow-hidden">
-                            <img src="img/ascii/butterfly.webp" alt="JIN2 Butterfly ASCII Metamorphosis" class="w-full max-w-[420px] h-auto object-contain mix-blend-screen opacity-90 drop-shadow-[0_0_24px_rgba(192,132,252,0.45)]" loading="eager">
-                        </div>
+                    <!-- Background Butterfly ASCII Art (Left Side, Same Size as Right, No Box) -->
+                    <div class="bg-ascii-layer relative w-full flex justify-center overflow-hidden opacity-40 sm:opacity-45 pointer-events-none select-none pt-2" aria-hidden="true">
+                        <img src="img/ascii/butterfly.webp" alt="JIN2 Butterfly ASCII Art" class="w-[616px] sm:w-[836px] md:w-[1056px] max-w-none h-auto object-contain" style="width: min(1056px, 120vw);" loading="eager">
                     </div>
                 </div>
                 
@@ -1428,8 +1450,10 @@
             {
                 name: "AGENTIC AI",
                 items: [
-                    { name: "Claude Code", icon: "img/icons/claude-code.svg" },
-                    { name: "OpenAI Codex", icon: "img/icons/openai-codex.svg" },
+                    { name: "Context Engineering & Memory Architecture", icon: "img/icons/context-memory.svg" },
+                    { name: "Execution Sandboxes & State Persistence", icon: "img/icons/execution-sandbox.svg" },
+                    { name: "Semantic Caching", icon: "img/icons/semantic-caching.svg" },
+                    { name: "GraphRAG", icon: "img/icons/graphrag.svg" },
                     { name: "Model Context Protocol", icon: "img/icons/model-context-protocol.svg" },
                     { name: "Agentic Workflows", icon: "img/icons/agentic-workflows.svg" }
                 ]
@@ -1852,8 +1876,11 @@
             const container = document.getElementById('timeline');
             if (!container) return;
             
-            container.innerHTML = TIMELINE.map((entry, i) => `
-                <div class="timeline-item relative pl-8 reveal stagger-${Math.min(i + 1, 8)}">
+            container.innerHTML = TIMELINE.map((entry, i) => {
+                // Requirement: keep Data Analyst Intern - ABP Network (i=2) and Max Life insurance (i=4) on left side of line
+                const isLeft = (i === 2 || i === 4);
+                return `
+                <div class="timeline-item relative ${isLeft ? 'timeline-item-left' : 'timeline-item-right'} pl-8 md:pl-0 reveal stagger-${Math.min(i + 1, 8)}">
                     <div class="absolute left-0 top-1 w-6 h-6 timeline-dot ${i === 0 ? 'bg-accent border-accent' : ''}"></div>
                     <div class="card p-6">
                         <div class="flex items-center gap-3 mb-2">
@@ -1872,7 +1899,8 @@
                         </ul>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
         
         // ============ SYSTEMS ============
