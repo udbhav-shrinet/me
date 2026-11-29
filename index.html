@@ -1906,6 +1906,12 @@
                             `).join('')}
                         </ul>
                     </div>
+                    ${i === 0 ? `
+                    <!-- Background Butterfly ASCII Art (Left Side, Below/Next to Pluc.TV) -->
+                    <div class="bg-ascii-layer relative w-full flex justify-center items-center overflow-hidden opacity-45 sm:opacity-55 pointer-events-none select-none py-4" aria-hidden="true">
+                        <img src="img/ascii/butterfly.webp" alt="JIN2 Butterfly ASCII Art" class="w-[380px] sm:w-[480px] md:w-[560px] max-w-none h-auto object-contain" style="width: min(560px, 95vw);" loading="eager">
+                    </div>
+                    ` : ''}
                 </div>
             `;
             }).join('');
