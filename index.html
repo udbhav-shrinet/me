@@ -1912,9 +1912,9 @@
                         </ul>
                     </div>
                     ${i === 0 ? `
-                    <!-- Background Butterfly ASCII Art (Left Side, Below/Next to Pluc.TV) -->
-                    <div class="bg-ascii-layer relative w-full flex justify-center items-center opacity-45 sm:opacity-55 pointer-events-none select-none py-6" style="overflow: visible;" aria-hidden="true">
-                        <img src="img/ascii/butterfly.webp" alt="JIN2 Butterfly ASCII Art" class="h-auto object-contain shrink-0" style="width: min(960px, 85vw) !important; max-width: none !important;" loading="eager">
+                    <!-- Background Butterfly ASCII Art (Left Side, Out of Document Flow) -->
+                    <div class="bg-ascii-layer absolute -top-12 -left-8 md:-left-20 w-[640px] sm:w-[840px] md:w-[960px] max-w-none opacity-45 sm:opacity-55 pointer-events-none select-none -z-10" aria-hidden="true">
+                        <img src="img/ascii/butterfly.webp" alt="JIN2 Butterfly ASCII Art" class="w-full h-auto object-contain" loading="eager">
                     </div>
                     ` : ''}
                 </div>
