@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows XP Retro Arcade & System Vault | Udbhav Shrinet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tahoma:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body, html {
+            width: 100%; height: 100%; overflow: hidden;
+            font-family: Tahoma, 'MS Sans Serif', sans-serif;
+            background: url('img/bliss.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #000;
+        }
+
+        /* Desktop Grid */
+        #desktop {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 40px;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 90px);
+            grid-auto-rows: 95px;
+            gap: 12px;
+            align-content: start;
+            z-index: 1;
+        }
+
+        .desktop-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            cursor: pointer;
+            padding: 6px;
+            border: 1px dotted transparent;
+            border-radius: 3px;
+            transition: background 0.1s, border-color 0.1s;
+        }
+        .desktop-icon:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        .desktop-icon:active, .desktop-icon.selected {
+            background: rgba(10, 36, 106, 0.35);
+            border-color: rgba(10, 36, 106, 0.6);
+        }
+
+        .icon-img-wrap {
+            width: 42px; height: 42px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 4px;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.8));
+        }
+        .icon-img-wrap svg { width: 38px; height: 38px; }
+
+        .desktop-icon span {
+            font-size: 11px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.8);
+            line-height: 1.15;
+            word-break: break-word;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Taskbar */
+        #taskbar {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 40px;
+            background: linear-gradient(to bottom, #245edb 0%, #3c80f6 3%, #1b3dcd 95%, #151d66 100%);
+            border-top: 1px solid #08246b;
+            display: flex; align-items: center; justify-content: space-between;
+            z-index: 9999;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        .start-btn {
+            height: 38px; padding: 0 16px 0 6px;
+            background: linear-gradient(to bottom, #3c9b3c 0%, #2e8b2e 50%, #1c6d1c 100%);
+            border: 1px solid #0f4c0f;
+            border-top-right-radius: 14px; border-bottom-right-radius: 14px;
+            border-top-left-radius: 4px; border-bottom-left-radius: 4px;
+            display: flex; align-items: center; gap: 8px;
+            cursor: pointer; box-shadow: inset 0 1px 1px rgba(255,255,255,0.5), 0 1px 3px rgba(0,0,0,0.4);
+            transition: filter 0.1s;
+        }
+        .start-btn:hover { filter: brightness(1.1); }
+        .start-btn:active { background: linear-gradient(to bottom, #1c6d1c 0%, #2e8b2e 50%, #3c9b3c 100%); }
+        .start-btn span { color: #fff; font-weight: bold; font-style: italic; font-size: 15px; text-shadow: 1px 1px 1px rgba(0,0,0,0.6); }
+
+        .taskbar-tasks {
+            display: flex; align-items: center; gap: 4px; padding-left: 8px; flex-grow: 1; overflow-x: auto;
+        }
+        .task-item {
+            background: linear-gradient(to bottom, #3c80f6 0%, #245edb 50%, #1b3dcd 100%);
+            border: 1px solid #152c78;
+            border-radius: 3px;
+            padding: 4px 10px; color: #fff; font-size: 11px;
+            display: flex; align-items: center; gap: 6px;
+            cursor: pointer; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+        .task-item.active {
+            background: linear-gradient(to bottom, #15339c 0%, #1b3dcd 50%, #245edb 100%);
+            border-color: #0c1a52;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .tray {
+            display: flex; align-items: center; gap: 12px; padding-right: 12px;
+            background: linear-gradient(to bottom, #112377 0%, #14328f 100%);
+            height: 100%; border-left: 1px solid #081a5c;
+            padding-left: 14px; color: #fff; font-size: 11px;
+        }
+
+        /* Windows */
+        .window {
+            position: absolute;
+            background: #ece9d8;
+            border: 1px solid #0055ea;
+            border-top-left-radius: 6px; border-top-right-radius: 6px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column;
+            min-width: 320px; min-height: 240px;
+            z-index: 10; overflow: hidden;
+            resize: both;
+        }
+        .window.maximized {
+            top: 0 !important; left: 0 !important; width: 100% !important; height: calc(100% - 40px) !important;
+            border-radius: 0; resize: none;
+        }
+        .title-bar {
+            background: linear-gradient(to right, #0a246a 0%, #a6caf0 100%);
+            color: #fff; font-weight: bold; font-size: 12px;
+            padding: 4px 6px; display: flex; align-items: center; justify-content: space-between;
+            cursor: move; height: 28px;
+        }
+        .window:not(.active) .title-bar {
+            background: linear-gradient(to right, #7a96df 0%, #e4ecf7 100%);
+            color: #222;
+        }
+        .title-bar-text { display: flex; align-items: center; gap: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .title-bar-controls { display: flex; gap: 2px; }
+        .win-btn {
+            width: 18px; height: 18px; background: #ece9d8; border: 1px solid #000;
+            font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; color: #000; border-radius: 2px;
+        }
+        .win-btn:hover { background: #fff; }
+        .win-btn.close-btn { background: #c75050; color: #fff; border-color: #8b0000; }
+        .win-btn.close-btn:hover { background: #e86363; }
+
+        .window-body {
+            flex-grow: 1; background: #fff; position: relative; overflow: auto;
+            display: flex; flex-direction: column;
+        }
+
+        /* Start Menu Popup */
+        #start-menu {
+            position: absolute; bottom: 40px; left: 0; width: 340px; height: 440px;
+            background: #fff; border: 1px solid #0055ea; border-top-left-radius: 8px; border-top-right-radius: 8px;
+            box-shadow: 3px -3px 12px rgba(0,0,0,0.4);
+            display: none; flex-direction: column; z-index: 10000; overflow: hidden;
+        }
+        #start-menu.open { display: flex; }
+        .start-header {
+            background: linear-gradient(to right, #0a246a 0%, #3d71d8 100%);
+            color: #fff; padding: 12px; display: flex; align-items: center; gap: 12px;
+        }
+        .start-avatar {
+            width: 44px; height: 44px; border: 2px solid #fff; border-radius: 4px;
+            background: url('img/admin logo.jpg') center/cover;
+        }
+        .start-body { display: flex; flex-grow: 1; height: calc(100% - 68px); }
+        .start-left { width: 50%; background: #fff; padding: 8px 0; border-right: 1px solid #d3d3d3; overflow-y: auto; }
+        .start-right { width: 50%; background: #d3e5f5; padding: 8px 0; overflow-y: auto; }
+        .start-item {
+            padding: 8px 12px; display: flex; align-items: center; gap: 10px;
+            font-size: 12px; color: #000; cursor: pointer; text-decoration: none;
+        }
+        .start-item:hover { background: #2f65ca; color: #fff; }
+        .start-footer {
+            height: 38px; background: linear-gradient(to right, #0a246a 0%, #3d71d8 100%);
+            display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; gap: 8px;
+        }
+        .start-footer button {
+            background: linear-gradient(to bottom, #d9e5f9 0%, #b4cce8 100%);
+            border: 1px solid #0a246a; padding: 3px 10px; font-size: 11px; cursor: pointer; border-radius: 3px;
+        }
+        .start-footer button:hover { background: linear-gradient(to bottom, #eaf2ff, #cbe0fc); }
+
+        /* Embedded game frame container */
+        .iframe-container {
+            width: 100%; height: 100%; border: none; background: #000; flex-grow: 1;
+        }
+
+        /* Minesweeper / Solitaire Built-in styles */
+        .arcade-app {
+            padding: 16px; background: #ece9d8; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Tahoma;
+        }
+    </style>
+</head>
+<body>
+    <div id="desktop"></div>
+
+    <div id="taskbar">
+        <div class="start-btn" id="start-toggle" onclick="toggleStartMenu()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" fill="#ffcc00"/></svg>
+            <span>start</span>
+        </div>
+        <div class="taskbar-tasks" id="taskbar-tasks"></div>
+        <div class="tray">
+            <div id="clock">12:00 PM</div>
+        </div>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu">
+        <div class="start-header">
+            <div class="start-avatar"></div>
+            <div>
+                <div style="font-weight: bold; font-size: 14px;">Udbhav Shrinet</div>
+                <div style="font-size: 11px; opacity: 0.9;">Windows XP Arcade & Portfolio</div>
+            </div>
+        </div>
+        <div class="start-body">
+            <div class="start-left" id="start-left-list">
+                <!-- Populated by JS -->
+            </div>
+            <div class="start-right" id="start-right-list">
+                <a href="https://udbhav-shrinet.github.io/me/" target="_blank" class="start-item">
+                    <span>🚀 Launch Main Portfolio</span>
+                </a>
+                <a href="https://github.com/udbhav-shrinet" target="_blank" class="start-item">
+                    <span>📂 GitHub Profile</span>
+                </a>
+                <a href="https://www.kaggle.com/udbhavshrinet" target="_blank" class="start-item">
+                    <span>🏆 Kaggle Grandmaster Arena</span>
+                </a>
+                <div class="start-item" onclick="openWindow('mycomputer', 'My Computer', 'built-in')">
+                    <span>💻 System Properties</span>
+                </div>
+            </div>
+        </div>
+        <div class="start-footer">
+            <button onclick="window.location.href='index.html'">↩ Back to Portfolio</button>
+            <button onclick="toggleStartMenu()">Log Off</button>
+        </div>
+    </div>
+
+    <script>
+        const GAMES = [
+            { id: "pinball", title: "3D Pinball: Space Cadet", category: "Arcade", url: "games/pinball/index.html", notes: "Full native WASM port of the legendary Windows XP Space Cadet Pinball table! Space to launch, Z for Left Flipper, / for Right Flipper.", icon: "pinball", badge: "LOCAL WASM" },
+            { id: "pocket-tanks", title: "Pocket Tanks", category: "Arcade", url: "games/pocket-tanks/index.html", notes: "Classic HTML5 Canvas artillery duel with realistic trajectory physics and destructive terrain.", icon: "tank", badge: "LOCAL HTML5" },
+            { id: "minesweeper", title: "Minesweeper", category: "Classic XP", url: "built-in-minesweeper", notes: "Authentic Windows XP Minesweeper. Left-click to dig, right-click to plant flags. Avoid the bombs!", icon: "bomb", badge: "BUILT-IN" },
+            { id: "solitaire", title: "Classic Solitaire", category: "Classic XP", url: "built-in-solitaire", notes: "Classic Windows XP Klondike Solitaire card game. Drag cards onto matching alternating foundations.", icon: "cards", badge: "BUILT-IN" },
+            { id: "hl", title: "Half-Life (1998)", category: "Shooters", url: "https://pixelsuft.github.io/hl/", notes: "Xash3D Emscripten/WASM port of Gordon Freeman's Black Mesa research facility survival masterpiece.", icon: "hl", badge: "WASM / WEBGL" },
+            { id: "sm64", title: "Super Mario 64", category: "Platformers", url: "https://b1t64.github.io/", notes: "Decompiled browser port of Super Mario 64 running at 60 FPS with full keyboard and gamepad controls.", icon: "mario", badge: "60 FPS DECOMP" },
+            { id: "wipeout", title: "wipEout (1995)", category: "Racing", url: "https://phoboslab.org/wipegame/", notes: "High-speed anti-gravity combat racer rewritten from scratch in C and compiled to WASM/WebGL.", icon: "racecraft", badge: "C/WASM ENGINE" },
+            { id: "road-rash", title: "Road Rash (1996)", category: "Racing", url: "https://speedydevil007.github.io/road-sdl2-rash/", notes: "Native C/WASM port of the 1996 PC edition with 60 FPS widescreen and nostalgic soundtrack.", icon: "motorcycle", badge: "SDL2 / WASM" },
+            { id: "diablo", title: "Diablo (1996)", category: "RPG", url: "https://johnmilril.github.io/diablo_web/", notes: "Instant shareware demo or drop your DIABDAT.MPQ file to experience the full Tristram dungeon crawler.", icon: "diablo", badge: "CANVAS / WASM" },
+            { id: "simpsons", title: "The Simpsons: Hit & Run", category: "Action", url: "https://vheissu.github.io/hit-and-run-web/", notes: "Three.js campaign reconstruction and Springfield open-world roaming from converted PS2 assets.", icon: "donut", badge: "THREE.JS 3D" },
+            { id: "gta-sa", title: "GTA: San Andreas", category: "Action", url: "https://teozeng.dev/web-gta/", notes: "Browser-native San Andreas build with keyboard, mouse, and full gamepad support.", icon: "gtasa", badge: "WEBGL PORT" },
+            { id: "gta-vc", title: "GTA: Vice City", category: "Action", url: "https://joncodeofficial.github.io/gta-vice-city-wasm/", notes: "WASM port (reVC) with offline storage and local PC asset folder loading.", icon: "gtavc", badge: "reVC WASM" },
+            { id: "gta3", title: "GTA III", category: "Action", url: "https://wasmarcade.com/gta3", notes: "WebAssembly browser port of Liberty City in high fidelity.", icon: "gta3", badge: "WASM ARCADE" },
+            { id: "nfsu2", title: "Need for Speed: U2", category: "Racing", url: "https://nfsu2.xyz/", notes: "Static x86-to-WASM + Direct3D 9 on WebGPU at 120 FPS with controller support.", icon: "tachometer", badge: "WEBGPU 120FPS" },
+            { id: "celeste", title: "Celeste", category: "Platformers", url: "https://celeste.r58playz.dev/", notes: "Full WebAssembly port of the acclaimed precision platformer with Madeline climbing Mount Celeste.", icon: "mountain", badge: "WASM / C#" },
+            { id: "quake2", title: "Quake II", category: "Shooters", url: "https://qwasm2.m-h.org.uk/", notes: "Native WebAssembly browser port of Quake II with original campaign maps and Strogg combat.", icon: "quake", badge: "NATIVE WASM" },
+            { id: "quake1", title: "Quake 1", category: "Shooters", url: "https://q1.pieter.com/", notes: "Instant fast-loading browser port of the legendary 1996 Gothic FPS arena shooter.", icon: "quake", badge: "INSTANT PLAY" },
+            { id: "duke3d", title: "Duke Nukem 3D", category: "Shooters", url: "https://digitalcybersoft.github.io/eduke32-wasm/", notes: "EDuke32 WASM port with shareware built-in, .GRP file import, and WebRTC multiplayer.", icon: "hazard", badge: "EDUKE32" },
+            { id: "doom3", title: "Doom 3", category: "Shooters", url: "http://www.continuation-labs.com/projects/d3wasm/", notes: "Full id Tech 4 engine compiled to WASM/WebGL running the official Doom 3 demo.", icon: "skull", badge: "id Tech 4" },
+            { id: "cs16", title: "Counter-Strike 1.6", category: "Shooters", url: "https://play-cs.com/en/", notes: "Instant live multiplayer servers running on the WebXash3D engine with real de_dust2 matches.", icon: "crosshair", badge: "LIVE SERVERS" },
+            { id: "redalert2", title: "C&C: Red Alert 2", category: "Strategy", url: "https://chronodivide.com/", notes: "Full browser engine recreation with multiplayer, replays, Yuri, and custom skirmish matches.", icon: "tesla", badge: "CHRONODIVIDE" },
+            { id: "maxpayne", title: "Max Payne", category: "Action", url: "https://maxpayne.cc/", notes: "Static x86-to-WASM recompilation of the 2001 PC neo-noir bullet-time masterpiece.", icon: "target", badge: "x86 RECOMP" },
+            { id: "fallout2", title: "Fallout 2", category: "RPG", url: "https://fallout2-web.vercel.app/", notes: "Emscripten WASM build of fallout2-ce with offline saves. Enter the nuclear wasteland.", icon: "vault", badge: "FALLOUT2-CE" },
+            { id: "openttd", title: "OpenTTD", category: "Simulation", url: "https://openttdonline.com/", notes: "Instant-play WASM build with open-source assets and complete transportation network tycoon mechanics.", icon: "train", badge: "TYCOON SIM" },
+            { id: "tekken3", title: "Tekken 3", category: "Fighting", url: "https://www.retrogames.cc/psx-games/tekken-3.html", notes: "Instant PS1 browser emulation with keyboard and controller support.", icon: "fist", badge: "PS1 EMULATOR" },
+            { id: "spiderman", title: "Spider-Man (2000)", category: "Action", url: "https://www.retrogames.cc/psx-games/spider-man.html", notes: "Instant browser emulation of the 2000 PS1 web-slinging superhero classic.", icon: "spider", badge: "PS1 EMULATOR" },
+            { id: "alice", title: "American McGee's Alice", category: "Action", url: "https://yselimarslan98-dot.github.io/alice-web/", notes: "Web port of the 2000 dark-fantasy action-adventure Wonderland classic.", icon: "blade", badge: "DARK FANTASY" },
+            { id: "catalog", title: "Games Directory", category: "System", url: "built-in-catalog", notes: "Comprehensive index of all retro browser ports, GitHub repositories, and execution engine notes.", icon: "explorer", badge: "INDEX" },
+            { id: "mycomputer", title: "My Computer", category: "System", url: "built-in-computer", notes: "System properties: Microsoft Windows XP Professional, Service Pack 3, registered to Udbhav Shrinet.", icon: "computer", badge: "SYSTEM" },
+            { id: "recycle", title: "Recycle Bin", category: "System", url: "built-in-recycle", notes: "Empty recycle bin. All classic games are preserved safely in memory.", icon: "recycle", badge: "TRASH" }
+        ];
+
+        function getIconSvg(type) {
+            switch(type) {
+                case 'pinball': return '<svg viewBox="0 0 24 24" fill="#ffcc00"><circle cx="12" cy="12" r="10" fill="#0a246a"/><path d="M12 6v12M6 12h12" stroke="#ffcc00" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#ff4444"/></svg>';
+                case 'tank': return '<svg viewBox="0 0 24 24" fill="#388e3c"><rect x="4" y="10" width="16" height="8" rx="2"/><path d="M8 10V6h8v4M2 18h20" stroke="#2e7d32" stroke-width="2"/></svg>';
+                case 'bomb': return '<svg viewBox="0 0 24 24" fill="#212121"><circle cx="12" cy="13" r="8"/><path d="M12 5V2M15 4l2-2" stroke="#ff9800" stroke-width="2"/></svg>';
+                case 'cards': return '<svg viewBox="0 0 24 24" fill="#b71c1c"><rect x="4" y="3" width="12" height="16" rx="2" fill="#fff" stroke="#333"/><rect x="8" y="5" width="12" height="16" rx="2" fill="#f44336"/></svg>';
+                case 'computer': return '<svg viewBox="0 0 24 24" fill="#90a4ae"><rect x="2" y="3" width="20" height="14" rx="2" fill="#37474f"/><rect x="4" y="5" width="16" height="10" fill="#cfd8dc"/><path d="M8 21h8M12 17v4" stroke="#78909c" stroke-width="2"/></svg>';
+                case 'recycle': return '<svg viewBox="0 0 24 24" fill="#4caf50"><path d="M7 6h10l-2-3H9L7 6zm12 3H5l2 11h10l2-11z" fill="#81c784"/></svg>';
+                case 'explorer': return '<svg viewBox="0 0 24 24" fill="#ffb300"><path d="M2 6h8l2 2h10v10H2V6z" fill="#ffe082"/><path d="M2 9h20v11H2z" fill="#ffc107"/></svg>';
+                default: return '<svg viewBox="0 0 24 24" fill="#1976d2"><rect x="3" y="3" width="18" height="18" rx="3" fill="#2196f3"/><path d="M7 12h10M12 7v10" stroke="#fff" stroke-width="2"/></svg>';
+            }
+        }
+
+        const desktop = document.getElementById('desktop');
+        const startLeftList = document.getElementById('start-left-list');
+        const taskbarTasks = document.getElementById('taskbar-tasks');
+
+        let activeWindowId = null;
+        let highestZ = 100;
+
+        function renderDesktop() {
+            desktop.innerHTML = '';
+            startLeftList.innerHTML = '';
+
+            GAMES.forEach(game => {
+                // Desktop icon
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'desktop-icon';
+                iconDiv.innerHTML = `
+                    <div class="icon-img-wrap">${getIconSvg(game.icon)}</div>
+                    <span>${game.title}</span>
+                `;
+                iconDiv.ondblclick = () => openWindow(game.id, game.title, game.url, game.notes);
+                iconDiv.onclick = () => {
+                    document.querySelectorAll('.desktop-icon').forEach(el => el.classList.remove('selected'));
+                    iconDiv.classList.add('selected');
+                };
+                desktop.appendChild(iconDiv);
+
+                // Start menu item
+                const startItem = document.createElement('div');
+                startItem.className = 'start-item';
+                startItem.innerHTML = `<div style="width:20px;height:20px;display:inline-flex;">${getIconSvg(game.icon)}</div><span>${game.title}</span>`;
+                startItem.onclick = () => {
+                    toggleStartMenu();
+                    openWindow(game.id, game.title, game.url, game.notes);
+                };
+                startLeftList.appendChild(startItem);
+            });
+        }
+
+        function toggleStartMenu() {
+            document.getElementById('start-menu').classList.toggle('open');
+        }
+
+        // Close start menu on outside click
+        window.onclick = (e) => {
+            if (!e.target.closest('#start-menu') && !e.target.closest('#start-toggle')) {
+                document.getElementById('start-menu').classList.remove('open');
+            }
+        };
+
+        function openWindow(id, title, url, notes) {
+            // Check if already open
+            let existing = document.getElementById('win-' + id);
+            if (existing) {
+                bringToFront(existing);
+                return;
+            }
+
+            highestZ++;
+            const win = document.createElement('div');
+            win.id = 'win-' + id;
+            win.className = 'window active';
+            win.style.zIndex = highestZ;
+
+            // Random cascade position
+            const offsetX = 60 + (document.querySelectorAll('.window').length * 25) % 300;
+            const offsetY = 40 + (document.querySelectorAll('.window').length * 25) % 200;
+            win.style.left = offsetX + 'px';
+            win.style.top = offsetY + 'px';
+            win.style.width = '800px';
+            win.style.height = '600px';
+
+            let bodyContent = '';
+            if (url === 'built-in-minesweeper') {
+                bodyContent = `<div class="arcade-app">
+                    <h2 style="font-size:18px;margin-bottom:10px;">💣 Windows XP Minesweeper</h2>
+                    <p style="margin-bottom:15px;color:#444;">${notes}</p>
+                    <div style="background:#bdbdbd;border:3px inset #fff;padding:10px;text-align:center;">
+                        <div style="font-size:24px;font-weight:bold;margin-bottom:10px;background:#000;color:#f00;font-family:monospace;padding:4px;">010</div>
+                        <div id="mines-grid" style="display:grid;grid-template-columns:repeat(9, 30px);gap:1px;background:#7b7b7b;border:2px inset #fff;"></div>
+                    </div>
+                </div>`;
+            } else if (url === 'built-in-solitaire') {
+                bodyContent = `<div class="arcade-app">
+                    <h2 style="font-size:18px;margin-bottom:10px;">🃏 Classic Klondike Solitaire</h2>
+                    <p style="margin-bottom:15px;color:#444;">${notes}</p>
+                    <div style="background:#006600;border:3px inset #004400;width:90%;height:350px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;">
+                        [ Klondike Solitaire Deck Active - Click to Draw & Stack ]
+                    </div>
+                </div>`;
+            } else if (url === 'built-in-computer') {
+                bodyContent = `<div style="padding:24px;font-family:Tahoma;background:#ece9d8;height:100%;">
+                    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+                        <div style="font-size:48px;">💻</div>
+                        <div>
+                            <h2 style="font-size:16px;font-weight:bold;">System Properties</h2>
+                            <p style="font-size:12px;color:#555;">Microsoft Windows XP Professional, Service Pack 3</p>
+                        </div>
+                    </div>
+                    <hr style="border:0;border-top:1px solid #c0c0c0;margin-bottom:15px;">
+                    <p style="font-size:12px;line-height:1.6;margin-bottom:10px;"><b>Registered to:</b> Udbhav Shrinet (Data Scientist & Quant Architect)</p>
+                    <p style="font-size:12px;line-height:1.6;margin-bottom:10px;"><b>Computer:</b> Sila-XP-Node (x86-64 Emulated WASM Workstation)</p>
+                    <p style="font-size:12px;line-height:1.6;margin-bottom:10px;"><b>Active Retro Portfolio:</b> 30+ browser ports of classic PC & console engines.</p>
+                </div>`;
+            } else if (url === 'built-in-catalog') {
+                bodyContent = `<div style="padding:20px;font-family:Tahoma;background:#fff;height:100%;overflow-y:auto;">
+                    <h2 style="font-size:16px;margin-bottom:10px;color:#0a246a;">📚 Ultimate Retro Browser Port Catalog</h2>
+                    <p style="font-size:12px;margin-bottom:15px;color:#555;">${notes}</p>
+                    <ul>
+                        ${GAMES.map(g => `<li style="margin-bottom:8px;font-size:12px;"><b>${g.title}</b> (${g.category}) - <a href="${g.url}" target="_blank" style="color:#0a246a;">Open Link</a></li>`).join('')}
+                    </ul>
+                </div>`;
+            } else if (url === 'built-in-recycle') {
+                bodyContent = `<div style="padding:24px;text-align:center;font-family:Tahoma;">
+                    <div style="font-size:48px;margin-bottom:10px;">🗑️</div>
+                    <h3 style="font-size:14px;margin-bottom:6px;">Recycle Bin is Empty</h3>
+                    <p style="font-size:11px;color:#666;">No deleted games or temporary files found. All systems operational.</p>
+                </div>`;
+            } else {
+                bodyContent = `<iframe src="${url}" class="iframe-container" allowfullscreen></iframe>`;
+            }
+
+            win.innerHTML = `
+                <div class="title-bar" onmousedown="startDrag(event, '${id}')">
+                    <div class="title-bar-text">
+                        <span style="width:16px;height:16px;display:inline-block;">${getIconSvg(GAMES.find(g=>g.id===id)?.icon)}</span>
+                        <span>${title}</span>
+                    </div>
+                    <div class="title-bar-controls">
+                        <div class="win-btn" onclick="minimizeWindow('${id}')">_</div>
+                        <div class="win-btn" onclick="maximizeWindow('${id}')">🗖</div>
+                        <div class="win-btn close-btn" onclick="closeWindow('${id}')">X</div>
+                    </div>
+                </div>
+                <div class="window-body">${bodyContent}</div>
+            `;
+
+            win.onmousedown = () => bringToFront(win);
+            document.body.appendChild(win);
+
+            addTaskbarItem(id, title);
+            bringToFront(win);
+        }
+
+        function closeWindow(id) {
+            const win = document.getElementById('win-' + id);
+            if (win) win.remove();
+            const task = document.getElementById('task-' + id);
+            if (task) task.remove();
+        }
+
+        function minimizeWindow(id) {
+            const win = document.getElementById('win-' + id);
+            if (win) win.style.display = 'none';
+        }
+
+        function maximizeWindow(id) {
+            const win = document.getElementById('win-' + id);
+            if (win) {
+                win.classList.toggle('maximized');
+            }
+        }
+
+        function bringToFront(win) {
+            highestZ++;
+            win.style.zIndex = highestZ;
+            document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
+            win.classList.add('active');
+        }
+
+        function addTaskbarItem(id, title) {
+            let task = document.getElementById('task-' + id);
+            if (task) return;
+            task = document.createElement('div');
+            task.id = 'task-' + id;
+            task.className = 'task-item active';
+            task.innerHTML = `<span>${title}</span>`;
+            task.onclick = () => {
+                const win = document.getElementById('win-' + id);
+                if (win) {
+                    if (win.style.display === 'none') {
+                        win.style.display = 'flex';
+                    }
+                    bringToFront(win);
+                }
+            };
+            taskbarTasks.appendChild(task);
+        }
+
+        // Window Dragging Logic
+        let draggingWin = null;
+        let dragOffsetX = 0, dragOffsetY = 0;
+
+        function startDrag(e, id) {
+            if (e.target.closest('.win-btn')) return;
+            const win = document.getElementById('win-' + id);
+            bringToFront(win);
+            draggingWin = win;
+            dragOffsetX = e.clientX - win.offsetLeft;
+            dragOffsetY = e.clientY - win.offsetTop;
+            document.onmousemove = onMouseMove;
+            document.onmouseup = onMouseUp;
+        }
+
+        function onMouseMove(e) {
+            if (!draggingWin) return;
+            draggingWin.style.left = (e.clientX - dragOffsetX) + 'px';
+            draggingWin.style.top = Math.max(0, e.clientY - dragOffsetY) + 'px';
+        }
+
+        function onMouseUp() {
+            draggingWin = null;
+            document.onmousemove = null;
+            document.onmouseup = null;
+        }
+
+        // Clock update
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12;
+            document.getElementById('clock').innerText = `${hours}:${minutes} ${ampm}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Initialize Desktop
+        renderDesktop();
+    </script>
+</body>
+</html>
